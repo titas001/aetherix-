@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Aetherix — Boundless Engineering</title>
+<meta name="description" content="Aetherix is an IT services company for US businesses: custom software, cloud, data, AI and security reviews, priced by written quote in USD.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%23000'/%3E%3Cg fill='none' stroke='%239FE8FF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' transform='translate(14 16)'%3E%3Cpath d='M1 48 L24 1 L24 48'/%3E%3Cpath d='M24 1 H46 M24 24.5 H41 M24 48 H46'/%3E%3Cpath d='M10.5 30 H24'/%3E%3C/g%3E%3Ccircle cx='63' cy='15' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, future-facing; an engineering company that speaks plainly.
+   IDEA: the aether as light in a black void: a living orbital field around one bright core, the company's essence.
+   PICTURE: a real-time particle system of orbiting light rings that tilts with the cursor; the Æ mark at its heart.
+   COLOUR and TYPE: pure black, ink white, an iridescent ice-ion-flare spectrum reserved for light; Geist alone, weight and tracking do the work.
+   LAYOUT: full-screen hero field; then a 12-column rhythm of panels with hairline borders; content to 1240px; one column under 760px. */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;
+  /* tokens */
+  --void:#000;--s1:#07080C;--s2:#0D0F16;--s3:#141722;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --ink:#F2F4F8;--mute:#8A90A2;--dim:#5B6072;
+  --ice:#9FE8FF;--ion:#8B7BFF;--flare:#FF9EC7;
+  --spec:linear-gradient(90deg,#9FE8FF,#8B7BFF 55%,#FF9EC7);
+  --r-s:10px;--r-m:16px;--r-l:24px;
+  --ease:cubic-bezier(.2,.7,.2,1);--t1:.18s;--t2:.4s}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--void)}
+body{margin:0;background:var(--void);color:var(--ink);font:400 17px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;line-height:1.04;letter-spacing:-.035em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,56px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}a{color:inherit}
+::selection{background:var(--ion);color:#000}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.band{padding:clamp(80px,10vw,150px) max(5vw,18px);position:relative;border-top:1px solid var(--line)}
+.lead{font-size:19px;color:var(--mute);max-width:58ch;margin-top:18px;font-weight:300}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:20px}
+.tag::before{content:"";width:22px;height:1px;background:var(--spec)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:500 15px Geist,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background var(--t1),border-color var(--t1),transform var(--t1) var(--ease)}
+.btn.pri{background:var(--ink);color:#000}
+.btn.pri:hover{background:#fff;box-shadow:0 0 0 6px rgba(139,123,255,.18),0 0 40px rgba(159,232,255,.35)}
+.btn.sec{border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn.sec:hover{border-color:rgba(159,232,255,.6);background:rgba(159,232,255,.06)}
+.btn svg{width:16px;height:16px;transition:transform var(--t1) var(--ease)}.btn:hover svg{transform:translateX(3px)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+
+/* progress + nav */
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--spec);z-index:40;box-shadow:0 0 12px var(--ion)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background var(--t2),border-color var(--t2);border-bottom:1px solid transparent}
+header.solid{background:rgba(0,0,0,.72);backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:16px max(5vw,18px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;font-size:16px;letter-spacing:.3em}
+.brand svg{width:34px;height:34px}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;color:var(--mute);transition:color var(--t1)}
+.links a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 18px}
+.menu{display:none;margin-left:auto;background:none;border:0;color:var(--ink);width:44px;height:44px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:max(680px,100svh);display:grid;place-items:center;overflow:hidden;text-align:center;padding:120px max(5vw,18px) 90px}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,#000);pointer-events:none}
+.hcopy{position:relative;z-index:2;max-width:960px}
+.hcopy::before{content:"";position:absolute;inset:-12% -8%;background:radial-gradient(closest-side,rgba(0,0,0,.72),transparent);z-index:-1;pointer-events:none}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line2);border-radius:999px;font-size:14px;color:var(--mute);background:rgba(0,0,0,.5);backdrop-filter:blur(8px);margin-bottom:28px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--ice);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:clamp(46px,8.2vw,120px);font-weight:500;letter-spacing:-.055em;line-height:.98;padding-bottom:.08em;background:linear-gradient(180deg,#fff 30%,#9DA3B5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);font-weight:300;color:#B4B9C8;max-width:56ch;margin:28px auto 36px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:1px solid var(--line2);border-radius:12px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:var(--ice);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--s1)}
+.ticker div{display:flex;gap:56px;width:max-content;padding:20px 0;animation:tick 40s linear infinite;color:var(--mute);font-size:15px}
+.ticker span{display:flex;align-items:center;gap:56px;white-space:nowrap}
+.ticker span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ion)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 72px;align-items:end;margin-bottom:56px}
+
+/* name */
+.name{display:grid;grid-template-columns:1.4fr 1fr 1fr;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.part{padding:clamp(28px,3vw,44px);position:relative;background:var(--s1)}
+.part+.part{border-left:1px solid var(--line)}
+.part .w{display:block;font-size:clamp(48px,6vw,84px);font-weight:500;letter-spacing:-.05em;line-height:1;margin-bottom:22px;background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 8s ease-in-out infinite}
+@keyframes sheen{50%{background-position:100% 0}}
+.part p{color:var(--mute);margin-top:10px}
+
+/* capabilities with spotlight */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;--mx:-999px;--my:-999px}
+.cap{position:relative;padding:34px 30px 38px;background:var(--s1);overflow:hidden}
+.cap::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(139,123,255,.14),transparent 60%);pointer-events:none}
+.cap .ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:26px;color:var(--ice);background:rgba(255,255,255,.02)}
+.cap p{color:var(--mute);margin:12px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#AEB3C2}
+
+/* spectral border on hover */
+.glowb{position:relative;isolation:isolate}
+.glowb::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 0 60%,#9FE8FF 72%,#8B7BFF 82%,#FF9EC7 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--t2);pointer-events:none}
+.glowb:hover::after,.glowb[aria-pressed=true]::after{opacity:1;animation:spin 3.5s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+
+/* paths */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path{border-radius:var(--r-l);padding:30px;background:var(--s1);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:background var(--t1)}
+.path:hover{background:var(--s2)}
+.path[aria-pressed=true]{background:linear-gradient(180deg,rgba(139,123,255,.1),var(--s1))}
+.path .top{display:flex;justify-content:space-between;align-items:center}
+.path .k{font-size:14px;color:var(--ice)}
+.path .rad{width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.path[aria-pressed=true] .rad::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--ice)}
+.path p{color:var(--mute)}
+.meter{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.meter b{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.meter b i{position:absolute;inset:0;background:var(--spec);border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.seen .meter b i{transform:scaleX(var(--v))}
+.path .best{font-size:15px;color:#C4C8D4;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.picked{margin-top:22px;color:var(--mute);font-size:15px}
+
+/* mission sequence */
+.seq{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.seq::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line2)}
+.seq .beam{position:absolute;left:0;top:14px;height:3px;width:0;background:var(--spec);box-shadow:0 0 14px var(--ion);border-radius:3px;transition:width 1.6s var(--ease)}
+.seen .seq .beam{width:100%}
+.seq li{padding-right:28px;position:relative}
+.seq .n{width:32px;height:32px;border-radius:50%;background:#000;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:var(--ice);margin-bottom:28px;position:relative;z-index:1}
+.seq small{display:block;font-size:13px;color:var(--dim);margin-bottom:6px}
+.seq p{color:var(--mute);margin-top:10px}
+.seq em{display:block;font-style:normal;margin-top:14px;font-size:14px;color:var(--ice)}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 56px}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:26px 0;border-top:1px solid var(--line)}
+.ind p{color:var(--mute);font-size:16px;grid-column:1/-1}
+.ind svg{width:20px;height:20px;color:var(--dim);transition:color var(--t1),transform var(--t1)}
+.ind:hover svg{color:var(--ice);transform:rotate(45deg)}
+
+/* codex */
+.codex{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,7vw,110px);align-items:start}
+.codex .st{position:sticky;top:120px}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+.rule:last-child{border-bottom:1px solid var(--line)}
+.rule .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ice)}
+.rule p{color:var(--mute);margin-top:6px}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 52px 24px 0;font-size:19px;font-weight:500;letter-spacing:-.01em;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:1.5px;background:var(--ice);transition:transform var(--t2) var(--ease)}
+summary::after{transform:rotate(90deg)}details[open] summary::after{transform:rotate(0)}
+details p{padding:0 0 26px;color:var(--mute);max-width:70ch}
+
+/* contact */
+.contact{overflow:hidden}
+.contact .orb{position:absolute;width:720px;height:720px;right:-200px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,255,.22),rgba(159,232,255,.06) 40%,transparent 70%);filter:blur(10px);animation:breathe 9s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{transform:scale(1.12) translate(-30px,20px)}}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px)}
+.direct{margin-top:34px;display:grid;gap:12px;color:var(--mute)}
+.direct a{color:var(--ink);text-decoration-color:var(--ion);text-underline-offset:4px}
+form{border:1px solid var(--line2);border-radius:var(--r-l);background:rgba(7,8,12,.8);backdrop-filter:blur(12px);padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{display:grid;gap:8px}.f.full{grid-column:1/-1}
+label,legend{font-size:14px;color:#C4C8D4}
+input,select,textarea{font:16px Geist,sans-serif;color:var(--ink);background:#000;border:1px solid var(--line2);border-radius:var(--r-s);padding:12px 14px;min-height:50px;width:100%;transition:border-color var(--t1),box-shadow var(--t1)}
+select option{background:#0D0F16}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(159,232,255,.15)}
+.err{color:#FF8FA8;font-size:14px;display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad textarea{border-color:#FF8FA8}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{border:1px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--mute);transition:all var(--t1)}
+.opts input:checked+label{border-color:var(--ice);color:var(--ink);background:rgba(159,232,255,.08)}
+.opts input:focus-visible+label{outline:2px solid var(--ice);outline-offset:2px}
+.note{grid-column:1/-1;font-size:14px;color:var(--dim)}
+.sent{grid-column:1/-1;display:none;border:1px solid rgba(159,232,255,.4);border-radius:var(--r-s);padding:14px 16px;color:var(--ink)}
+.sent.on{display:block}
+
+footer{border-top:1px solid var(--line);padding:64px max(5vw,18px) 30px;color:var(--mute);position:relative;overflow:hidden}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:var(--ink);font-size:14px;font-weight:500;margin:0 0 14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.giant{font-size:clamp(64px,17vw,260px);font-weight:500;letter-spacing:-.06em;line-height:.8;margin-top:64px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.legal{max-width:1240px;margin:20px auto 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+
+/* reveal: one orchestrated entrance for the hero only */
+.hcopy>*{animation:rise 1s var(--ease) both}
+.hcopy>*:nth-child(2){animation-delay:.12s}.hcopy>*:nth-child(3){animation-delay:.24s}.hcopy>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+
+@media(max-width:1000px){
+  .grid,.inds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seq{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0}.seq::before,.seq .beam{display:none}
+  .links{display:none}.menu{display:block}.nav>.btn{display:none}
+  .links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,0,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px max(5vw,18px) 20px}
+  .name{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.name .part:first-child{grid-column:1/-1}
+  .name .part:nth-child(2){border-left:0;border-top:1px solid var(--line)}.name .part:nth-child(3){border-top:1px solid var(--line)}
+}
+@media(max-width:760px){
+  .head,.codex,.contact .wrap,.paths{grid-template-columns:minmax(0,1fr)}
+  .codex .st{position:static}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .grid,.inds,.seq,.name{grid-template-columns:minmax(0,1fr)}
+  .name .part{border-left:0!important}.name .part+.part{border-top:1px solid var(--line)}
+  form{grid-template-columns:minmax(0,1fr)}
+  body{font-size:16px}.brand{font-size:14px;letter-spacing:.24em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.meter b i{transform:scaleX(var(--v))}.seq .beam{width:100%}}
+
+/* ---------- mission view (globe + HUD) ---------- */
+.mission{padding:0;border-top:1px solid var(--line)}
+.mission .intro{padding:clamp(80px,10vw,140px) max(5vw,18px) 40px}
+.mv{position:relative;height:clamp(560px,78vh,820px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(60% 70% at 50% 50%,#0B0D1A 0,#000 70%)}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#globe:active{cursor:grabbing}
+.hud{position:absolute;z-index:2;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+.hud b{display:block;font-weight:500;letter-spacing:-.01em;text-transform:none;color:var(--ink);font-size:15px;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.hud .big{font-size:clamp(24px,3vw,38px);letter-spacing:-.03em;line-height:1.05}
+.hud.tl{left:max(4vw,18px);top:28px;max-width:44%}
+.hud.tr{right:max(4vw,18px);top:28px;text-align:right}
+.hud.bl{left:max(4vw,18px);bottom:96px}
+.hud.br{right:max(4vw,18px);bottom:96px;text-align:right}
+.legend{display:grid;gap:8px;margin-top:6px;letter-spacing:.06em;text-transform:none;font-size:13px;color:var(--mute)}
+.legend span{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:14px max(4vw,18px);border-top:1px solid var(--line);background:rgba(0,0,0,.7);backdrop-filter:blur(10px)}
+.dock .sites{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.dock .sites::-webkit-scrollbar{display:none}
+.site{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px Geist,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all var(--t1)}
+.site i{width:7px;height:7px;border-radius:50%;background:var(--ice)}
+.site.hub i{background:var(--flare)}
+.site[aria-pressed=true]{color:#000;background:var(--ink);border-color:var(--ink)}
+.icon-btn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);font:400 20px Geist,sans-serif;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--ice)}
+.brief{position:absolute;top:0;right:0;bottom:69px;width:min(420px,100%);z-index:4;background:rgba(7,8,12,.94);backdrop-filter:blur(14px);border-left:1px solid var(--line2);padding:28px;transform:translateX(105%);transition:transform var(--t2) var(--ease);overflow:auto}
+.brief.on{transform:none}
+.brief .x{position:absolute;top:16px;right:16px}
+.brief h3{font-size:26px;letter-spacing:-.03em;margin:8px 0 14px;padding-right:44px}
+.brief p{color:var(--mute);margin-bottom:14px}
+.brief dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0;font-size:15px}
+.brief dt{color:var(--dim)}.brief dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.brief a{color:var(--ice)}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:13px;color:var(--dim);pointer-events:none;transition:opacity .6s}
+.mv.touched .hint{opacity:0}
+
+/* ---------- pricing ---------- */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:var(--r-l);padding:28px;background:var(--s1);display:flex;flex-direction:column;gap:12px}
+.plan .bill{font-size:14px;color:var(--ice)}
+.plan p{color:var(--mute)}
+.plan ul{margin:0;padding-left:18px;color:#C4C8D4;display:grid;gap:6px;font-size:15px}
+.quote{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{border:1px solid var(--line);border-radius:var(--r-l);padding:28px}
+.box h3{margin-bottom:12px}
+.box ul{margin:0;padding-left:18px;color:var(--mute);display:grid;gap:8px}
+
+/* ---------- partner ---------- */
+.partner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.partner>div{padding:clamp(28px,4vw,52px)}
+.partner>div+div{border-left:1px solid var(--line);background:var(--s1)}
+.pname{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;font-weight:500;line-height:1.05;margin:6px 0 16px}
+.partner p{color:var(--mute)}
+.partner ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.partner li{display:flex;gap:12px;align-items:flex-start;color:#C4C8D4}
+.partner li::before{content:"";width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--flare);flex:none}
+.link{color:var(--ice);text-underline-offset:4px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:start}
+.facts{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.facts div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:16px 22px;border-top:1px solid var(--line);font-size:15px}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--dim)}.facts dd{margin:0}
+.vision{overflow:hidden}
+.vgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);align-items:center}
+.sig{position:relative;aspect-ratio:1;max-width:440px;width:100%}
+.sig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sig .r1{transform-origin:50% 50%;animation:rot 36s linear infinite}.sig .r2{transform-origin:50% 50%;animation:rot 24s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.sig .id{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px}
+.sig .nick{font-size:clamp(54px,7vw,92px);font-weight:500;letter-spacing:-.06em;line-height:.9;background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sig .full{font-size:15px;color:var(--ink)}.sig .role{font-size:13px;color:var(--dim)}
+blockquote.q{margin:clamp(40px,5vw,64px) 0 0;font-size:clamp(26px,3.3vw,44px);line-height:1.18;letter-spacing:-.03em;font-weight:400;position:relative}
+blockquote.q::before{content:"\201C";position:absolute;left:-.05em;top:-.62em;font-size:3.2em;line-height:1;background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55}
+.q .w{color:rgba(242,244,248,.16);transition:color .5s var(--ease)}.q .w.lit{color:var(--ink)}
+.q cite{display:block;margin-top:22px;font-style:normal;font-size:16px;letter-spacing:0;color:var(--mute)}
+.q cite b{color:var(--ink);font-weight:500}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;margin-top:clamp(56px,7vw,96px)}
+.pillar{background:var(--s1);padding:30px}
+.pillar span{display:block;font-size:14px;color:var(--ice);margin-bottom:14px}
+.pillar p{color:var(--mute);margin-top:10px}
+.vexp{margin-top:26px;color:var(--mute);max-width:60ch}
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pcard{border:1px solid var(--line);border-radius:var(--r-l);background:var(--s1);padding:clamp(28px,3.5vw,46px);display:flex;flex-direction:column}
+.pcard p{color:var(--mute)}
+.pcard ul{margin:20px 0;padding:0;list-style:none;display:grid;gap:10px}
+.pcard li{display:flex;gap:12px;align-items:flex-start;color:#C4C8D4}
+.pcard li::before{content:"";width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--ice);flex:none}
+.pcard.cr li::before{background:var(--flare)}
+.pcard .foot2{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.pnote{margin-top:20px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.vgrid,.partners,.pillars{grid-template-columns:minmax(0,1fr)}.sig{max-width:320px;margin:0 auto}}
+mark.gap{background:rgba(255,158,199,.14);color:var(--flare);border:1px dashed rgba(255,158,199,.5);border-radius:6px;padding:1px 6px;font-size:.9em}
+
+/* ---------- policy documents ---------- */
+.doc{position:fixed;inset:0;z-index:50;background:#000;overflow:auto;padding:110px max(5vw,18px) 80px}
+.doc[hidden]{display:none}
+.doc article{max-width:780px;margin:0 auto}
+.doc h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em}
+.doc .meta{color:var(--dim);margin:14px 0 36px;font-size:15px}
+.doc h2{font-size:22px;letter-spacing:-.02em;margin:36px 0 12px}
+.doc p,.doc li{color:#C4C8D4}
+.doc p+p{margin-top:12px}
+.doc ul{padding-left:20px;display:grid;gap:8px}
+.doc .back{position:fixed;top:18px;left:max(5vw,18px);z-index:51}
+.doc nav.pol{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.doc nav.pol a{padding:8px 14px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-size:14px;color:var(--mute)}
+.callout{border:1px solid rgba(159,232,255,.3);border-radius:var(--r-m);padding:16px 18px;margin:20px 0;color:var(--ink)}
+
+.foot-legal{max-width:1240px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px}
+.foot-legal p{margin-top:4px}
+
+@media(max-width:1000px){
+  .price{grid-template-columns:minmax(0,1fr)}
+  .hud.tl{max-width:60%}
+}
+@media(max-width:760px){
+  .quote,.partner,.about,.foot-legal{grid-template-columns:minmax(0,1fr)}
+  .partner>div+div{border-left:0;border-top:1px solid var(--line)}
+  .hud.tr,.hud.br{display:none}.hud.tl{max-width:90%}.hud.bl{bottom:84px}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FE8FF"/><stop offset=".55" stop-color="#8B7BFF"/><stop offset="1" stop-color="#FF9EC7"/></linearGradient></defs>
+  <symbol id="mark" viewBox="0 0 80 80"><g fill="none" stroke="url(#sp)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(14 16)"><path d="M1 48 L24 1 L24 48"/><path d="M24 1 H46 M24 24.5 H41 M24 48 H46"/><path d="M10.5 30 H24"/></g><circle cx="63" cy="15" r="3.4" fill="#fff"/></symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="prog" id="prog"></div>
+
+<header id="hd">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Aetherix home"><svg aria-hidden="true"><use href="#mark"/></svg>AETHERIX</a>
+    <div class="links" id="links"><a href="#about">About</a><a href="#capabilities">Services</a><a href="#mission">Mission view</a><a href="#pricing">Pricing</a><a href="#partner">Partners</a><a href="#faq">FAQ</a></div>
+    <a class="btn pri" href="#contact">Request a quote</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hcopy">
+    <div class="status"><i></i>Accepting new projects</div>
+    <h1>Technology without a ceiling.</h1>
+    <p class="sub">Aetherix is an IT services company for US businesses. We design, build and support custom software, cloud, data and AI systems, priced by written quote in US dollars.</p>
+    <div class="cta"><a class="btn pri" href="#contact">Request a quote<svg><use href="#arr"/></svg></a><a class="btn sec" href="#mission">Enter mission view</a></div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<section class="band" id="name">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">The name</span><h2>Built from the element the stars were made of.</h2></div><p class="lead">Aetherix joins three ideas. Together they describe the company we are building and the work we do for you.</p></div>
+    <div class="name">
+      <article class="part"><span class="w">Æther</span><h3>The celestial essence</h3><p>In ancient Greek thought, aether was the pure element of the upper sky. For us it stands for limitless possibility and boundless innovation.</p></article>
+      <article class="part"><span class="w">IX</span><h3>The future element</h3><p>A futuristic, technology-inspired mark: the signal of what comes next.</p></article>
+      <article class="part"><span class="w">Tech</span><h3>The craft</h3><p>Technology, software and digital solutions: the real systems we design, build and support.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <span class="tag">About</span>
+      <h2>An IT services company for US businesses.</h2>
+      <p class="lead">Aetherix designs, builds and supports software for small and mid-sized US companies. Clients work with one accountable US-facing company; engineering is delivered together with our implementation partner in Dhaka, Bangladesh.</p>
+      <p class="lead">We sell professional services only: no physical goods, subscriptions to consumer apps or resale of third-party products. Every engagement starts with a written quote and a signed statement of work.</p>
+    </div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+</section>
+
+<section class="band vision" id="vision">
+  <div class="wrap">
+    <div class="vgrid">
+      <div class="sig" aria-hidden="true">
+        <svg viewBox="0 0 400 400"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FE8FF"/><stop offset=".55" stop-color="#8B7BFF"/><stop offset="1" stop-color="#FF9EC7"/></linearGradient><radialGradient id="vc"><stop offset="0" stop-color="#8B7BFF" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="200" cy="200" r="190" fill="url(#vc)"/>
+          <g class="r1"><circle cx="200" cy="200" r="176" fill="none" stroke="url(#vg)" stroke-width="1" stroke-dasharray="2 7"/><circle cx="376" cy="200" r="5" fill="#9FE8FF"/></g>
+          <g class="r2"><ellipse cx="200" cy="200" rx="150" ry="58" fill="none" stroke="url(#vg)" stroke-width="1.2" transform="rotate(-24 200 200)"/><circle cx="335" cy="140" r="4" fill="#FF9EC7"/></g>
+          <circle cx="200" cy="200" r="122" fill="none" stroke="rgba(255,255,255,.08)"/>
+        </svg>
+        <div class="id"><span class="nick" id="vnick"></span><span class="full" id="vfull"></span><span class="role" id="vrole"></span></div>
+      </div>
+      <div>
+        <span class="tag">Founder's vision</span>
+        <blockquote class="q" id="vq"></blockquote>
+        <p class="vexp" id="vexp"></p>
+        <p style="margin-top:18px" id="vlink"></p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span>Bridge</span><h3>Two worlds, one team</h3><p>American ambition meets Bangladeshi engineering talent, joined by one accountable company and a shared working day.</p></div>
+      <div class="pillar"><span>Boundless</span><h3>No idea too far</h3><p>Ambitious products deserve a team that says "here is how", not "that is impossible", and then writes every promise down.</p></div>
+      <div class="pillar"><span>Lasting</span><h3>Built to outlive us</h3><p>Software that clients own, understand and can grow long after a project ends. That is how trust compounds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="capabilities">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Services</span><h2>Six disciplines, one engineering team.</h2></div><p class="lead">Each service is delivered as a defined project, a monthly dedicated team or a monthly managed service, always under a written statement of work.</p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap intro">
+    <div class="head" style="margin-bottom:0"><div><span class="tag">Mission view</span><h2>A window onto how we work.</h2></div><p class="lead">Drag the globe, or step through the sites below. Pick your US time zone to see when your working day meets our delivery hub in Dhaka.</p></div>
+  </div>
+  <div class="mv" id="mv">
+    <canvas id="globe" aria-label="Interactive globe showing US time zones and the Dhaka delivery hub" role="img"></canvas>
+    <p class="hint">Drag to rotate</p>
+    <div class="hud tl"><span id="hLabel">Target —</span><b class="big" id="hName"></b><span>Coordinates —</span><b id="hCoord"></b></div>
+    <div class="hud tr"><span>Local time —</span><b id="hTime"></b><span>UTC offset —</span><b id="hUtc"></b></div>
+    <div class="hud bl"><span>Distance to Dhaka hub —</span><b id="hDist"></b><span id="hOvLab">Your 9 AM–6 PM in Dhaka —</span><b id="hOv"></b></div>
+    <div class="hud br"><span>Legend —</span><div class="legend"><span>US client time zone <i style="background:#9FE8FF"></i></span><span>Delivery hub <i style="background:#FF9EC7"></i></span><span>Signal path <i style="background:linear-gradient(90deg,#9FE8FF,#FF9EC7)"></i></span></div></div>
+    <aside class="brief" id="brief" aria-live="polite"><button class="icon-btn x" id="bx" aria-label="Close briefing">✕</button><div id="bc"></div></aside>
+    <div class="dock">
+      <button class="icon-btn" id="prev" aria-label="Previous site">‹</button>
+      <div class="sites" id="sites"></div>
+      <button class="icon-btn" id="next" aria-label="Next site">›</button>
+      <button class="btn sec" id="open" style="min-height:42px">Briefing</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="paths">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Engagement</span><h2>Choose your trajectory.</h2></div><p class="lead">Three ways to work with us. Select one and it carries into your quote request below. You can change course at any time.</p></div>
+    <div class="paths" id="pl"></div>
+    <p class="picked" id="pk">No trajectory selected. We can recommend one after a scoping call.</p>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Pricing</span><h2>Clear quotes in US dollars.</h2></div><p class="lead">Our work is custom, so we price it by written quote. You approve the total before any work starts, and nothing is charged without a signed statement of work.</p></div>
+    <div class="price" id="price"></div>
+    <div class="quote">
+      <div class="box"><h3>How a quote works</h3><ul><li>Book a free 30-minute scoping call or send a brief through the form below.</li><li>We reply by email within one business day.</li><li>You receive a written quote that lists scope, deliverables, timeline and the total in USD.</li><li>Work starts only after you sign the statement of work and pay the first invoice.</li></ul></div>
+      <div class="box"><h3>Every quote and invoice shows</h3><ul><li>The service, scope and deliverables being purchased.</li><li>The total price and currency (USD), with any applicable taxes listed separately.</li><li>The billing schedule: by milestone, or monthly in advance.</li><li>Links to our <a class="link" href="#terms">Terms</a>, <a class="link" href="#refunds">Refund and Cancellation Policy</a> and <a class="link" href="#delivery">Service Delivery Policy</a>.</li><li>Payment is made through the secure payment link or bank details on our invoice. We never ask for card details by email, chat or web form.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sequence">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Process</span><h2>Launch sequence.</h2></div><p class="lead">Every engagement follows the same four stages, so you always know where you are, what comes next and what it costs.</p></div>
+    <ol class="seq" id="sq"><span class="beam" aria-hidden="true"></span></ol>
+  </div>
+</section>
+
+<section class="band" id="partner">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Partners</span><h2>Two partners, one accountable company.</h2></div><p class="lead">Aetherix brings in trusted partners where they make the work better. Your contract, invoices and support always stay with Aetherix.</p></div>
+    <div class="partners">
+      <article class="pcard"><span class="tag">Strategic and implementation partner, Bangladesh</span><div class="pname">Qubit Solution Lab</div><p>Our strategic and implementation partner in Bangladesh on several projects. Aetherix leads the client relationship, scope and quality; Qubit Solution Lab contributes engineering and design capacity from Dhaka.</p><ul><li>Custom software development</li><li>Web design and development</li><li>Mobile app development</li><li>UI and UX design</li></ul><p class="foot2"><a class="link" href="https://qubitsolutionlab.com/" rel="noopener" target="_blank">Visit qubitsolutionlab.com</a></p></article>
+      <article class="pcard cr"><span class="tag">Creative agency partner</span><div class="pname">PulseMotive</div><p>Our creative agency partner. When a launch needs more than software, PulseMotive shapes the story around it, from brand and campaign ideas to the content that brings a product to market.</p><ul><li>Brand and campaign creative</li><li>Digital marketing campaigns</li><li>Content for product launches</li></ul><p class="foot2" id="pmlink"></p></article>
+    </div>
+    <p class="pnote">Partner staff work under written confidentiality obligations. Partners are named here with their permission.</p>
+  </div>
+</section>
+
+<section class="band" id="industries">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Industries</span><h2>Where complex systems matter most.</h2></div><p class="lead">We focus on businesses where data is sensitive, users are many and downtime costs money.</p></div>
+    <div class="inds" id="ins"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap codex">
+    <div class="st"><span class="tag">Commitments</span><h2>What you can hold us to.</h2><p class="lead">Five rules that match our Terms and policies.</p><p style="margin-top:32px"><a class="btn sec" href="#terms">Read our Terms<svg><use href="#arr"/></svg></a></p></div>
+    <div id="rl"></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap"><div class="head"><div><span class="tag">FAQ</span><h2>Questions buyers ask.</h2></div></div><div class="faq" id="fq"></div></div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Contact</span>
+      <h2>Request a quote.</h2>
+      <p class="lead">Tell us what you need. We reply by email within one business day with next steps, or an honest note if we are not the right fit.</p>
+      <div class="direct" id="direct"></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name" required><span class="err">Enter your name.</span></div>
+      <div class="f"><label for="em">Work email</label><input id="em" type="email" autocomplete="email" required><span class="err">Enter a valid email address.</span></div>
+      <div class="f full"><label for="co">Company</label><input id="co" autocomplete="organization"></div>
+      <fieldset class="f full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:10px">Which services?</legend><div class="opts" id="needs"></div></fieldset>
+      <div class="f"><label for="tr">Engagement</label><select id="tr"><option value="">Not sure yet</option><option>Project delivery</option><option>Dedicated team</option><option>Managed services</option></select></div>
+      <div class="f"><label for="bu">Budget (USD)</label><select id="bu"><option value="">Not sure yet</option><option>Under $25,000</option><option>$25,000–$75,000</option><option>$75,000–$200,000</option><option>$200,000+</option><option>Monthly team</option></select></div>
+      <div class="f full"><label for="ms">Project brief</label><textarea id="ms" placeholder="What are you trying to achieve, and by when?"></textarea><span class="err">Add a sentence or two about the project.</span></div>
+      <label style="grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)"><input type="checkbox" id="ok" style="width:18px;min-height:18px;margin-top:3px;flex:none"> I agree that Aetherix may use these details to reply to my request, as described in the <a class="link" href="#privacy">Privacy Policy</a>.</label>
+      <div class="f full" id="okf" style="margin-top:-10px"><span class="err">Please confirm so we can reply.</span></div>
+      <div><button class="btn pri" type="submit" id="send">Send request<svg><use href="#arr"/></svg></button></div>
+      <p class="note">Please do not include passwords or payment card details in this form. We sign an NDA on request before detailed discussion.</p>
+      <div class="sent" id="sent" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot wrap">
+    <div><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>AETHERIX</a><p style="margin-top:16px;max-width:36ch">IT services for US businesses: custom software, cloud, data, AI and security, delivered under written quotes in USD.</p></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#vision">Vision</a></li><li><a href="#capabilities">Services</a></li><li><a href="#pricing">Pricing and quotes</a></li><li><a href="#partner">Partners</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Policies</h4><ul><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms and Conditions</a></li><li><a href="#refunds">Refund and Cancellation</a></li><li><a href="#delivery">Service Delivery</a></li></ul></div>
+    <div><h4>Contact</h4><ul id="fcontact"></ul></div>
+  </div>
+  <div class="foot-legal" id="flegal"></div>
+  <div class="giant" aria-hidden="true">AETHERIX</div>
+  <div class="legal"><span id="copy"></span><span>Payments by invoice only. We never request card details by email, chat or web form.</span></div>
+</footer>
+
+<div class="doc" id="doc" hidden>
+  <a class="btn sec back" href="#top" id="back">← Back to site</a>
+  <article id="docbody"></article>
+</div>
+
+<script>
+{
+/* =========================================================
+   BUSINESS DETAILS — edit these before launch.
+   They must match your LLC filing, bank and payment applications exactly.
+   Leave a value empty to show a pink "Add ..." marker while showGaps is true.
+   Set showGaps to false only after every value is filled in.
+   ========================================================= */
+const BIZ={
+  legalName:'Aetherix Tech LLC',
+  tradeName:'Aetherix',
+  stateOfFormation:'',            // e.g. 'Wyoming'
+  registrationNo:'',              // state filing / entity number
+  ein:'',                         // optional; leave empty to hide when showGaps is false
+  registeredAddress:'',           // registered agent / registered office address
+  operatingAddress:'',            // where the business actually operates from
+  phone:'',                       // US business phone, e.g. '+1 (555) 010-0000'
+  email:'hello@aetherixtech.net',
+  supportEmail:'support@aetherixtech.net',
+  domain:'aetherixtech.net',
+  founder:'Khondaker Sayed Ahmed',
+  founderNick:'Titas',
+  founderTitle:'Founder',
+  founderQuote:'The ancients believed aether filled the space between the stars. I started Aetherix to fill a different space: the distance between a bold idea and the technology that makes it real. Wherever our clients are, and wherever our engineers sit, that distance should never be the reason a good idea stays on the ground.',
+  founderExp:'Titas has spent more than seven years turning business problems into working digital platforms, across business intelligence and data analytics, MIS digitization, SaaS product management, AI integration and Agile delivery.',
+  founderLink:'https://www.linkedin.com/in/khondaker-sayed-ahmed-titas-49b030143/',
+  pulseMotiveUrl:'',             // PulseMotive website, e.g. 'https://pulsemotive.com'
+  formEndpoint:'',                // e.g. a Formspree URL; empty = opens the visitor's email app
+  effective:'November 27, 2026',
+  showGaps:true
+};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=(k,label)=>BIZ[k]?esc(BIZ[k]):(BIZ.showGaps?`<mark class="gap">Add ${label}</mark>`:'');
+const has=k=>BIZ[k]||BIZ.showGaps;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- hero orbital field ---------- */
+{
+const cv=$('field'),cx=cv.getContext('2d');
+let W=0,H=0,P=[],dust=[],mx=0,my=0,tx=0,ty=0,t=0,run=true;
+const pal=[[159,232,255],[139,123,255],[255,158,199],[235,240,255]];
+const rings=[{r:.34,tilt:1.18,roll:-.32,n:.30,sp:.0016},{r:.5,tilt:1.26,roll:.22,n:.30,sp:.0011},{r:.68,tilt:1.1,roll:-.12,n:.25,sp:.0008},{r:.22,tilt:.5,roll:.9,n:.15,sp:.0024}];
+function build(){
+  const D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+  const N=Math.round(Math.min(4200,Math.max(1400,W*H/300)));P=[];
+  rings.forEach((g,ri)=>{const k=Math.round(N*g.n);for(let i=0;i<k;i++)P.push({ri,a:Math.random()*Math.PI*2,rad:g.r*(1+(Math.random()-.5)*.07),y:(Math.random()-.5)*.012,s:Math.random()*1.8+.6,c:pal[(Math.random()*pal.length)|0],sp:g.sp*(.7+Math.random()*.6)})});
+  dust=Array.from({length:Math.round(W*H/4000)},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.1,o:Math.random()*.5+.1}));
+}
+function frame(){
+  if(!run)return;t++;tx+=(mx-tx)*.04;ty+=(my-ty)*.04;
+  cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(0,0,W,H);
+  for(const d of dust){cx.fillStyle=`rgba(200,210,255,${d.o*.35})`;cx.fillRect(d.x,d.y,d.s,d.s)}
+  const S=Math.min(W*1.1,H*1.5),ox=W/2,oy=H*.52,f=2.6,yaw=t*.0006+tx*.35,pitch=ty*.25;
+  cx.globalCompositeOperation='lighter';
+  const pu=1+Math.sin(t*.02)*.06,g=cx.createRadialGradient(ox,oy,0,ox,oy,S*.2*pu);
+  g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.1,'rgba(159,232,255,.25)');g.addColorStop(.45,'rgba(139,123,255,.07)');g.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(ox,oy,S*.2*pu,0,7);cx.fill();
+  for(const p of P){
+    if(!RM)p.a+=p.sp;const R=rings[p.ri];let x=Math.cos(p.a)*p.rad,z=Math.sin(p.a)*p.rad,y=p.y,c,s;
+    c=Math.cos(R.tilt+pitch);s=Math.sin(R.tilt+pitch);[y,z]=[y*c-z*s,y*s+z*c];
+    c=Math.cos(R.roll);s=Math.sin(R.roll);[x,y]=[x*c-y*s,x*s+y*c];
+    c=Math.cos(yaw);s=Math.sin(yaw);[x,z]=[x*c+z*s,-x*s+z*c];
+    const k=f/(f+z),a=Math.max(.12,Math.min(1,.8-z*1.1));
+    cx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${a})`;cx.fillRect(ox+x*S*k,oy+y*S*k,p.s*k,p.s*k);
+  }
+  requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(build);ro.observe(cv);build();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const vis=new IntersectionObserver(([e])=>{const w=run;run=e.isIntersecting;if(run&&!w)requestAnimationFrame(frame)});vis.observe(cv);
+requestAnimationFrame(frame);
+}
+
+/* ---------- mission view globe ---------- */
+{
+const RAW='·¨½·¨Å¹¨®¹¨¶¹¨½¹©±º¨«º¨²º¨¹»¨°»¨¶»¨½»¨Ä¼¨­¼¨´¼¨º¼¨Á½¨±½¨¸½¨¾½¹¦½¹¬¾¨¶¾¨¼¾¨Â¾¹±¿¨´¿¨º¿¨À¿¨Æ¿·¾¿¹¶À¨³À¨¸À¨¾À¨ÄÀ©¢À©¨Á¨²Á¨·Á¨½Á¨ÃÁ¨ÈÁ©¦Á©¬Á·¼Á¹¼Á¹ÁÂ¨±Â¨¶Â¨¼Â¨ÁÂ¨ÇÂ©¥Â©ªÂ©°Â©µÂ·®Â·³Â·¹Â·¿Â·ÄÂ¹½Ã¨¶Ã¨»Ã¨ÁÃ¨ÆÃ©£Ã©©Ã©®Ã©´Ã·¦Ã·¬Ã·±Ã··Ã·¼Ã·ÂÃ¹¹Ä¨»Ä¨ÀÄ¨ÅÄ©£Ä©¨Ä©­Ä©¸Ä©½Ä®ÁÄ®ÇÄµµÄµ»ÄµÀÄ¶ÈÄ·¦Ä·«Ä·°Ä·¶Ä·»Ä·ÀÄ·ÆÅ¨ºÅ¨ÀÅ¨ÅÅ©¢Å©§Å©­Å©²Å©·Å©¼Å©ÂÅ®ÂÅ®ÇÅ¯¤Å¯©Å¯¯Å¯´Åµ»ÅµÁÅµÆÅ¶£Å¶¨Å¶ÃÅ¶ÈÅ·¥Å·«Å·°Å·µÅ·ºÅ·ÀÅ·ÅÅ¸¢Æ¨ºÆ¨¿Æ¨ÅÆ©¢Æ©§Æ©¬Æ©±Æ©¶Æ©¼Æ©ÁÆ©ÆÆ®ÃÆ®ÈÆ¯¥Æ¯ªÆ¯¯Æ¯µÆµ¸Æµ½ÆµÂÆµÇÆ¶¤Æ¶ªÆ¶¯Æ¶´Æ¶¹Æ¶¾Æ¶ÃÆ·¡Æ·¦Æ·«Æ·°Æ·µÆ·ºÆ·ÀÆ·ÅÆ¸¢Ç¨ºÇ¨ÀÇ¨ÅÇ©¢Ç©§Ç©¬Ç©±Ç©¶Ç©»Ç©ÀÇ©ÅÇª¢Ç®¿Ç®ÄÇ¯¡Ç¯¦Ç¯«Ç¯°Ç¯µÇ¯»ÇµµÇµºÇµ¿ÇµÄÇ¶¡Ç¶¦Ç¶«Ç¶°Ç¶µÇ¶»Ç¶ÀÇ¶ÅÇ·¢Ç·§Ç·¬Ç·±Ç·¶Ç·»Ç·ÀÇ·ÅÇ¸£È¨»È¨ÀÈ¨ÅÈ©¢È©§È©¬È©±È©¶È©»È©ÀÈ©ÅÈª¢È®¼È®ÁÈ®ÆÈ¯£È¯¨È¯­È¯²È¯·È¯¼Èµ²Èµ·Èµ¼ÈµÂÈµÇÈ¶¤È¶©È¶®È¶³È¶¸È¶½È¶ÂÈ¶ÇÈ·¤È·©È·®È·³È·¸È·½È·ÂÈ·ÇÈ¸¤É¨¼É¨ÁÉ¨ÅÉ©¢É©§É©¬É©±É©¶É©»É©ÀÉ©ÅÉª¢É®¹É®¾É®ÃÉ®ÈÉ¯¥É¯ªÉ¯¯É¯´É¯¸É¯½Éµ±Éµ¶Éµ»ÉµÀÉµÅÉ¶¢É¶§É¶¬É¶°É¶µÉ¶ºÉ¶¿É¶ÄÉ·¡É·¦É·«É·°É·µÉ·ºÉ·¿É·ÄÉ¸¡É¸¦Ê¨¼Ê¨ÁÊ¨ÆÊ©£Ê©¨Ê©­Ê©²Ê©·Ê©¼Ê©ÀÊ©ÅÊª¢Êª§Ê®·Ê®¼Ê®ÀÊ®ÅÊ¯¢Ê¯§Ê¯¬Ê¯±Ê¯¶Ê¯»Ê¯ÀÊ¯ÄÊ°ºÊ°¿Êµ°ÊµµÊµºÊµ¿ÊµÄÊµÈÊ¶¥Ê¶ªÊ¶¯Ê¶´Ê¶¹Ê¶¾Ê¶ÃÊ¶ÇÊ·¤Ê·©Ê·®Ê·³Ê·¸Ê·½Ê·ÂÊ·ÇË¨¾Ë¨ÂË¨ÇË©¤Ë©©Ë©®Ë©²Ë©·Ë©¼Ë©ÁË©ÆËª£Ëª§Ëª¬Ëª±Ëª¶Ë®µË®ºË®¿Ë®ÃË®ÈË¯¥Ë¯ªË¯¯Ë¯´Ë¯¸Ë¯½Ë¯ÂË¯ÇË°·Ë°¼Ë°ÁËµµËµ¹Ëµ¾ËµÃËµÈË¶¥Ë¶ªË¶®Ë¶³Ë¶¸Ë¶½Ë¶ÂË¶ÆË·£Ë·¨Ë·­Ë·²Ë··Ë·»Ë·ÀË·ÅÌ¨¿Ì¨ÄÌ¨ÈÌ©¥Ì©ªÌ©¯Ì©³Ì©¸Ì©½Ì©ÂÌ©ÇÌª£Ìª¨Ìª­Ìª²Ìª¶Ìª»Ì®´Ì®¸Ì®½Ì®ÂÌ®ÇÌ¯¤Ì¯¨Ì¯­Ì¯²Ì¯·Ì¯»Ì¯ÀÌ¯ÅÌ°¹Ì°¾Ì°ÃÌµºÌµ¾ÌµÃÌµÈÌ¶¥Ì¶ªÌ¶®Ì¶³Ì¶¸Ì¶½Ì¶ÁÌ¶ÆÌ·£Ì·¨Ì·¬Ì·±Ì·¶Ì·»Ì·ÀÌ¸ÇÍ¨¼Í¨ÀÍ¨ÅÍ©¢Í©§Í©«Í©°Í©µÍ©¹Í©¾Í©ÃÍ©ÈÍª¤Íª©Íª®Íª²Íª·Íª¼Í®³Í®¸Í®¼Í®ÁÍ®ÆÍ¯¢Í¯§Í¯¬Í¯±Í¯µÍ¯ºÍ¯¿Í¯ÃÍ°¼Í°ÁÍ¶¡Í¶¥Í¶ªÍ¶¯Í¶´Í¶¸Í¶½Í¶ÂÍ¶ÇÍ·£Í·¨Í·­Í·±Í·¶Í·»Î¨¹Î¨½Î¨ÂÎ¨ÇÎ©£Î©¨Î©­Î©±Î©¶Î©»Î©¿Î©ÄÎª¡Îª¦ÎªªÎª¯Îª´Îª¸Îª½Î®²Î®·Î®¼Î®ÀÎ®ÅÎ¯¢Î¯¦Î¯«Î¯°Î¯´Î¯¹Î¯¾Î¯ÂÎ¯ÇÎ°»Î°ÀÎ°ÅÎ¶¢Î¶§Î¶¬Î¶°Î¶µÎ¶ºÎ¶¾Î¶ÃÎ¶ÈÎ·¤Î·©Î·®Î·²Î··Î¹ÄÏ¡¡Ï¨²Ï¨¶Ï¨»Ï¨¿Ï¨ÄÏ©¡Ï©¥Ï©ªÏ©¯Ï©³Ï©¸Ï©¼Ï©ÁÏ©ÆÏª¢Ïª§Ïª¬Ïª°ÏªµÏªºÏª¾Ï®®Ï®²Ï®·Ï®¼Ï®ÀÏ®ÅÏ¯¢Ï¯¦Ï¯«Ï¯¯Ï¯´Ï¯¹Ï¯½Ï¯ÂÏ¯ÇÏ°£Ï°¨Ï°ºÏ°¿Ï°ÄÏ¶©Ï¶­Ï¶²Ï¶·Ï¶»Ï¶ÀÏ¶ÅÏ·¡Ï·¯Ï·´Ï·¸Ð¨«Ð¨¯Ð¨´Ð¨¸Ð¨½Ð¨ÂÐ¨ÆÐ©£Ð©§Ð©¬Ð©±Ð©µÐ©ºÐ©¾Ð©ÃÐ©ÈÐª¤Ðª©Ðª­Ðª²Ðª·Ðª»ÐªÀÐ®³Ð®·Ð®¼Ð®ÁÐ®ÅÐ¯¢Ð¯¦Ð¯«Ð¯°Ð¯´Ð¯¹Ð¯½Ð¯ÂÐ¯ÇÐ°£Ð°¨Ð°¬Ð°ÃÐ°ÈÐ¶«Ð¶°Ð¶¹Ð¶¾Ð¶ÂÐ·±Ð·¶Ñ¨©Ñ¨­Ñ¨²Ñ¨¶Ñ¨»Ñ¨¿Ñ¨ÄÑ©¡Ñ©¥Ñ©ªÑ©®Ñ©³Ñ©·Ñ©¼Ñ©ÁÑ©ÅÑª¢Ñª¦Ñª«Ñª¯Ñª´Ñª¸Ñª½Ñ®´Ñ®¸Ñ®½Ñ®ÁÑ®ÆÑ¯£Ñ¯§Ñ¯¬Ñ¯°Ñ¯µÑ¯¹Ñ¯¾Ñ¯ÂÑ¯ÇÑ°¤Ñ°¨Ñ°­Ñ¶¸Ñ¶¼Ñ¶ÁÑ¶ÅÑ·°Ò¨§Ò¨«Ò¨°Ò¨´Ò¨¹Ò¨¾Ò¨ÂÒ¨ÇÒ©£Ò©¨Ò©¬Ò©±Ò©µÒ©ºÒ©¾Ò©ÃÒ©ÇÒª¤Òª©Òª­Òª²Òª¶Òª»Òª¿ÒªÄÒ®µÒ®¹Ò®¾Ò®ÃÒ®ÇÒ¯¤Ò¯¨Ò¯­Ò¯±Ò¯¶Ò¯ºÒ¯¿Ò¯ÃÒ¯ÈÒ°¤Ò°©Ó¨¥Ó¨ªÓ¨®Ó¨³Ó¨·Ó¨¼Ó¨ÀÓ¨ÅÓ©¡Ó©¦Ó©ªÓ©¯Ó©³Ó©¸Ó©½Ó©ÁÓ©ÆÓª¢Óª§Óª«Óª°Óª´Óª¹Óª½ÓªÂÓªÆÓ®²Ó®·Ó®»Ó®ÀÓ®ÄÓ¯¡Ó¯¥Ó¯ªÓ¯®Ó¯³Ó¯·Ó¯¼Ó¯ÀÓ¯ÅÓ°¡Ó°¦Ó°ªÓµÄÓ¶¥Ó·ÁÓ·ÅÔ¨¤Ô¨©Ô¨­Ô¨²Ô¨¶Ô¨ºÔ¨¿Ô¨ÃÔ¨ÈÔ©¤Ô©©Ô©­Ô©²Ô©¶Ô©»Ô©¿Ô©ÄÔ©ÈÔª¥Ôª©Ôª®Ôª²Ôª·Ôª»ÔªÀÔªÄÔ«¡Ô®´Ô®¹Ô®½Ô®ÂÔ®ÆÔ¯£Ô¯§Ô¯¬Ô¯°Ô¯µÔ¯¹Ô¯¾Ô¯ÂÔ¯ÇÔ°£Ô°¨Ôµ³ÔµÅÔ¶¡Ô¶¯Ô·¯Ô·½Õ§ÇÕ¨£Õ¨§Õ¨¬Õ¨°Õ¨µÕ¨¹Õ¨¾Õ¨ÂÕ¨ÇÕ©£Õ©¨Õ©¬Õ©±Õ©µÕ©ºÕ©¾Õ©ÃÕ©ÇÕª¤Õª¨Õª­Õª±ÕªµÕªºÕª¾ÕªÃÕªÇÕ«¤Õ®²Õ®·Õ®»Õ®ÀÕ®ÄÕ®ÈÕ¯¥Õ¯©Õ¯®Õ¯²Õ¯·Õ¯»Õ¯ÀÕ¯ÄÕ°¡Õ°¥Õ°ªÕ´ÆÕµ¢Õµ«Õ¶ÂÕ·§Õ·¬Õ·°Õ·µÕ·¹Õ¸°Ö§ÆÖ¨¢Ö¨§Ö¨«Ö¨°Ö¨´Ö¨¸Ö¨½Ö¨ÁÖ¨ÆÖ©¢Ö©§Ö©«Ö©°Ö©´Ö©¹Ö©½Ö©ÂÖ©ÆÖª¢Öª§Öª«Öª°Öª´Öª¹Öª½ÖªÂÖªÆÖ®±Ö®µÖ®¹Ö®¾Ö®ÂÖ®ÇÖ¯£Ö¯¨Ö¯¬Ö¯±Ö¯µÖ¯ºÖ¯¾Ö¯ÃÖ¯ÇÖ°£Ö°¨Ö´¿Ö·¥Ö·©Ö·®Ö·²Ö·¶×¨¢×¨¦×¨ª×¨¯×¨³×¨¸×¨¼×¨Á×¨Å×©¢×©¦×©«×©¯×©³×©¸×©¼×©Á×©Å×ª¢×ª¦×ª«×ª¯×ª´×ª¸×ª¼×ªÁ×®«×®¯×®´×®¸×®½×®Á×®Æ×¯¢×¯§×¯«×¯¯×¯´×¯¸×¯½×¯Á×¯Æ×°¢×°§×°«×´¹×´½×´Â×µ´×µÂ×µÆ×¶¬×¶Â×¶Æ×·£×·§×·¬×·°Ø§ÅØ¨¡Ø¨¦Ø¨ªØ¨¯Ø¨³Ø¨·Ø¨¼Ø¨ÀØ¨ÅØ©¡Ø©¦Ø©ªØ©¯Ø©³Ø©·Ø©¼Ø©ÀØ©ÅØª¡Øª¦ØªªØª¯Ø®ªØ®¯Ø®³Ø®¸Ø®¼Ø®ÀØ®ÅØ¯¡Ø¯¦Ø¯ªØ¯¯Ø¯³Ø¯¸Ø¯¼Ø¯ÀØ¯ÅØ°¡Ø°¦Ø°ªØ°¯Ø´¸Ø´¼ØµªØµ¯Øµ³Øµ¸ØµÁØµÅØ¶¼Ø¶ÁØ·¢Ø·¦Ù¨¡Ù¨¥Ù¨ªÙ¨®Ù¨³Ù¨·Ù¨¼Ù¨ÀÙ¨ÅÙ©¡Ù©¥Ù©ªÙ©®Ù©³Ù©·Ù©¼Ù©ÀÙ©ÅÙª¡Ùª¥Ù®ªÙ®®Ù®³Ù®·Ù®¼Ù®ÀÙ®ÅÙ¯¡Ù¯¥Ù¯ªÙ¯®Ù¯³Ù¯·Ù¯¼Ù¯ÀÙ¯ÅÙ°¡Ù°¥Ù°ªÙ°®Ù°³Ù´³Ù´·Ù´¼Ùµ¥ÙµªÙµ®Ùµ³Ùµ·Ú¨¦Ú¨ªÚ¨®Ú¨³Ú¨·Ú¨¼Ú¨ÀÚ¨ÅÚ©¡Ú©¦Ú©ªÚ©®Ú©³Ú©·Ú©¼Ú©ÀÚ©ÅÚª¡Ú®ªÚ®®Ú®³Ú®·Ú®¼Ú®ÀÚ®ÅÚ¯¡Ú¯¦Ú¯ªÚ¯®Ú¯³Ú¯·Ú¯¼Ú¯ÀÚ¯ÅÚ°¡Ú°¦Ú°ªÚ°®Ú°³Ú°·Ú´³Ú´·Úµ¦ÚµªÚµ¯Úµ³Úµ·Úµ¼ÚµÅÛ¨¦Û¨ªÛ¨¯Û¨³Û¨¸Û¨¼Û¨ÀÛ¨ÅÛ©¡Û©¦Û©ªÛ©¯Û©³Û©¸Û©¼Û©ÁÛ©ÅÛ®«Û®¯Û®³Û®¸Û®¼Û®ÁÛ®ÅÛ¯¢Û¯¦Û¯«Û¯¯Û¯³Û¯¸Û¯¼Û¯ÁÛ¯ÅÛ°¢Û°¦Û°«Û°¯Û°´Û°¸Û°¼Û´¯Û´¸Ûµ¯Ûµ´Ûµ¸Ü¨¦Ü¨«Ü¨¯Ü¨´Ü¨¸Ü¨½Ü¨ÁÜ¨ÅÜ©¢Ü©¦Ü©«Ü©¯Ü©´Ü©¸Ü©½Ü©ÁÜ­ÆÜ®§Ü®«Ü®°Ü®´Ü®¹Ü®½Ü®ÂÜ®ÆÜ¯£Ü¯§Ü¯¬Ü¯°Ü¯´Ü¯¹Ü¯½Ü¯ÂÜ¯ÆÜ°£Ü°§Ü°¬Ü°°Ü°µÜ°¹Ü°¾Ü°ÂÜ´¨Ü´¬Ü´µÜ´ºÜµµÜµºÝ¨§Ý¨«Ý¨°Ý¨´Ý¨¹Ý¨½Ý¨ÂÝ¨ÆÝ©£Ý©§Ý©¬Ý©°Ý©µÝ¬ÃÝ¬ÇÝ­¤Ý­¨Ý­­Ý­±Ý­¶Ý­ÃÝ­ÇÝ®¤Ý®¨Ý®­Ý®±Ý®¶Ý®ºÝ®¿Ý®ÃÝ®ÈÝ¯¤Ý¯©Ý¯­Ý¯±Ý¯¶Ý¯ºÝ¯¿Ý¯ÃÝ¯ÈÝ°¤Ý°©Ý°­Ý°²Ý°¶Ý°»Ý°¿Ý°ÄÝ´·Ýµ¼Þ¨¨Þ¨¬Þ¨±Þ¨µÞ¨ºÞ¨¾Þ¨ÃÞ¨ÇÞ©¤Þ©¨Þ©­Þ©±Þ¬»Þ¬ÀÞ¬ÄÞ­¡Þ­¥Þ­ªÞ­®Þ­³Þ­·Þ­¼Þ­ÀÞ­ÅÞ®¡Þ®¦Þ®ªÞ®¯Þ®³Þ®¸Þ®¼Þ®ÁÞ®ÅÞ¯¡Þ¯¦Þ¯ªÞ¯¯Þ¯³Þ¯¸Þ¯¼Þ¯ÁÞ¯ÅÞ°¢Þ°¦Þ°«Þ°¯Þ°´Þ°¸Þ°½Þ°ÁÞ°ÆÞ³£Þ³§Þ¶¨ß§¿ß§Èß¨®ß¨²ß¨»ß¨Àß¨Äß©¡ß©¥ß©ªß¬¹ß¬½ß¬Âß¬Æß­£ß­§ß­¬ß­°ß­µß­¹ß­¾ß­Âß­Çß®£ß®¨ß®¬ß®±ß®µß®ºß®¾ß®Ãß®Çß¯¤ß¯¨ß¯­ß¯±ß¯¶ß¯ºß¯¿ß¯Ãß¯Èß°¤ß°©ß°­ß°²ß°¶ß°»ß°¿ß°Äß°Èß²Åß´¯ß´Áßµ½ß¶£à§·à§¼à¨¯à¨´à¨¸à¨½à©«à¬·à¬»à¬Àà¬Äà­¡à­¥à­ªà­®à­³à­·à­¼à­Àà­Åà®¡à®¦à®ªà®¯à®³à®¸à®¼à®Áà®Æà¯¢à¯§à¯«à¯°à¯´à¯¹à¯½à¯Âà¯Æà°£à°§à°¬à°°à°µà°Âà°Çà²Äà²Èà´¯à´¼à´Áà´Åà¶£á§´á§¹á¬°á¬µá¬¹á¬¾á¬Âá¬Çá­£á­¨á­¬á­±á­¶á­ºá­¿á­Ãá­Èá®¤á®©á®­á®²á®·á®»á®Àá®Äá¯¡á¯¥á¯ªá¯®á¯³á¯·á¯¼á¯Áá¯Åá°¢á°¦á°«á°¯á°´á²¿á²Ãá²Èá´¯á´¼á´Áá´Åáµ¢á¶§â§¨â§­â§²â§¶â§»â¬®â¬³â¬¸â¬¼â¬Áâ¬Åâ­¢â­§â­«â­°â­´â­¹â­½â­Ââ­Çâ®£â®¨â®¬â®±â®µâ®ºâ®¿â®Ãâ®Èâ¯¤â¯©â¯®â¯²â¯·â¯»â¯Àâ¯Äâ°¡â°¦â°ªâ°¯â°¸â°½â°Áâ²¿â²Äâ²Èâ´¯â´´â´¸â´½â´Áâ´Æâµ£âµÇâ¶¤ã§¦ã§ªã§¯ã§³ã§¸ã¬²ã¬¶ã¬»ã¬Àã¬Äã­¡ã­¦ã­ªã­¯ã­³ã­¸ã­½ã­Áã­Æã®¢ã®§ã®¬ã®°ã®µã®ºã®¾ã®Ãã®Çã¯¤ã¯©ã¯­ã¯²ã¯¶ã¯»ã¯Àã¯Äã°¡ã°¥ã°ªã°¸ã°½ã°Áã°Æã±¢ã²»ã²Àã²Äã³¡ã´°ã´µã´¹ã´¾ã´Ãã´ÇãµÄä¦¸ä¦½ä¦Âä¦Æä§£ä§¨ä§¬ä¬±ä¬¶ä¬ºä¬¿ä¬Ää¬Èä­¥ä­ªä­®ä­³ä­·ä­¼ä­Áä­Åä®¢ä®§ä®«ä®°ä®µä®¹ä®¾ä®Ãä®Çä¯¤ä¯©ä¯­ä¯²ä¯·ä¯»ä¯Àä¯Åä°¡ä°¦ä°´ä°¸ä°½ä°Âä°Æä±£ä±¨ä±¬ä²¼ä²Áä²Åä³¢ä³§ä´¤ä´©ä´­ä´²ä´·ä´»ä´Àä´ÅäµÆå¦¬å¦±å¦¶å¦ºå¦¿å§ªå§¯å¨µå¨ºå¬°å¬µå¬ºå¬¾å¬Ãå¬Èå­¥å­©å­®å­³å­·å­¼å­Áå­Åå®¢å®§å®¬å®°å®µå®ºå®¾å®Ãå®Èå¯¤å¯©å¯®å¯²å¯·å¯¼å¯Áå¯Åå°¢å°°å°µå°¹å°¾å°Ãå°Èå±¤å±©å±®å±²å²¹å²¾å²Ãå²Çå³¤å³©å³­å´¦å´«å´°å´´å´¹å´¾å´Âåµ¤æ¦ªæ¦®æ¦³æ¦¸æ¦½æ§¬æ§±æ¨ªæ¬°æ¬µæ¬ºæ¬¾æ¬Ãæ¬Èæ­¥æ­©æ­®æ­³æ­¸æ­¼æ­Áæ­Ææ®£æ®§æ®¬æ®±æ®¶æ®ºæ®¿æ®Äæ¯¡æ¯¥æ¯ªæ¯¯æ¯´æ¯¸æ¯½æ¯Âæ¯Ææ°£æ°­æ°±æ°¶æ°»æ°Àæ°Äæ±¡æ±¦æ±«æ±¯æ±´æ²¼æ²Àæ²Åæ³¢æ³§æ³«æ³°æ³µæ³Èæ´¤æ´©æ´®æ´³æ´·æ´¼æ´Áæµ§ç¦¬ç¦±ç¦¶ç¦ºç§Çç¨¤ç¬°ç¬µç¬ºç¬¿ç¬Äç¬Èç­¥ç­ªç­¯ç­´ç­¸ç­½ç­Âç­Çç®£ç®¨ç®­ç®²ç®·ç®»ç®Àç®Åç¯¢ç¯§ç¯«ç¯°ç¯µç¯ºç¯¿ç¯Ãç¯Èç°ªç°¯ç°³ç°¸ç°½ç°Âç°Çç±£ç±¨ç±­ç±²ç±·ç²°ç²µç²ºç²¾ç²Ãç²Èç³¥ç³ªç³®ç³³ç³¸ç³Æç´£ç´¨ç´­ç´²ç´¶ç´»ç´Àç´Åçµ¢çµ¦çµ«è¥Ãè¦¥è¦ªè¦®è¦³è¦¸è¦½è¬±è¬¶è¬»è¬¿è¬Äè­¡è­¦è­«è­°è­µè­¹è­¾è­Ãè­Èè®¥è®ªè®¯è®³è®¸è®½è®Âè®Çè¯¤è¯¨è¯­è¯²è¯·è¯¼è¯Áè¯Æè°¬è°±è°¶è°»è°Àè°Äè±¡è±¦è±«è±°è±µè²¯è²³è²¸è²½è²Âè²Çè³¤è³©è³­è³²è³·è³¼è³Áè³Æè´¢è´§è´¬è´±è´¶è´»è´Àè´Äèµ¡èµ¦èµ«èµ°èµµèµºèµÃé¥Áé¦¢é¦§é¦¬é¦±é¦¶é¦»é§Äé¬·é¬¼é¬Áé¬Åé­¢é­§é­¬é­±é­¶é­»é­Àé­Åé®¢é®§é®«é®°é®µé®ºé®¿é®Äé¯¡é¯¦é¯«é¯°é¯µé¯ºé¯¾é¯Ãé°¥é°ªé°¯é°´é°¹é°¾é°Ãé°Èé±®é±Âé²©é²®é²²é²·é²¼é²Áé²Æé³£é³¨é³­é³²é³·é³¼é³Áé³Åé´¢é´§é´¬é´±é´¶é´»é´Àé´Åéµ¢éµ§éµ«éµ°éµµéµºéµ¿ê¥¹ê¥¾ê¥Èê¦¥ê¦ªê¦¯ê¦´ê¦¹ê¦¾ê§Ãê¬¸ê¬½ê¬Âê¬Çê­¤ê­©ê­®ê­³ê­¸ê­½ê­Âê­Çê®¤ê®©ê®®ê®³ê®¸ê®½ê®Âê®Çê¯¤ê¯©ê¯®ê¯³ê¯¸ê¯½ê¯Âê°£ê°¨ê°­ê°²ê°·ê°¼ê°Áê°Æê±­ê±·ê±¼ê±Áê±Æê²£ê²¨ê²­ê²²ê²·ê²¼ê²Áê²Æê³£ê³¨ê³­ê³²ê³·ê³¼ê³Áê³Æê´£ê´¨ê´­ê´²ê´·ê´¼ê´Áê´Æêµ£êµ¨êµ­êµ²êµ·êµ¼êµÁë¥Áë¥Æë¦£ë¦¨ë¦­ë¦²ë¦·ë¦¼ë§Âë¬¿ë¬Äë­¡ë­¦ë­«ë­°ë­µë­ºë­¿ë­Äë®¡ë®¦ë®¬ë®±ë®¶ë®»ë®Àë®Åë¯¢ë¯§ë¯¬ë¯±ë¯¶ë¯»ë¯Àë°¢ë°§ë°¬ë°±ë°¶ë°¼ë°Áë±¨ë±­ë±²ë±·ë±¼ë±Áë±Æë²£ë²¨ë²­ë²²ë²·ë²¼ë²Áë²Æë³¤ë³©ë³®ë³³ë³¸ë³½ë³Âë³Çë´¤ë´©ë´®ë´³ë´¸ë´½ë´Âë´Çëµ¤ëµ©ëµ®ëµ´ëµ¹ëµ¾ëµÃì¥µì¥¿ì¥Äì¦¡ì¦¦ì¦«ì¦±ì¦¶ì¦»ì¦Àì¦Åì§¢ì§§ì§Áì¬Æì­£ì­©ì­®ì­³ì­¸ì­½ì­Âì­Çì®¤ì®ªì®¯ì®´ì®¹ì®¾ì®Ãì®Èì¯¦ì¯«ì¯°ì¯µì¯ºì¯¿ì¯Äì°¡ì°§ì°¬ì°±ì°¶ì°»ì°Àì±£ì±¨ì±­ì±²ì±·ì±¼ì±Áì±Æì²¤ì²©ì²®ì²³ì²¸ì²½ì²Âì²Çì³¥ì³ªì³¯ì³´ì³¹ì³¾ì³Ãì´¡ì´¦ì´«ì´°ì´µì´ºì´¿ì´Äìµ¢ìµ§ìµ¬ìµ±ìµ¶ìµ»ìµÀìµÆí¥²í¥¸í¥½í¥Âí¥Çí¦¥í¦ªí¦¯í¦´í¦¹í¦¿í¦Äí§¡í§¦í§«í§±í§¶í§»í§Àí¬Äí­¡í­¦í­¬í­±í­¶í­»í­Àí­Æí®£í®¨í®­í®²í®¸í®Çí¯¥í¯ªí°¡í°¦í°¬í°±í°¶í°»í°Àí°Æí±£í±¨í±­í±²í±¸í±½í±Âí±Çí²¥í²ªí²¯í²´í²¹í²¿í²Äí³¡í³¦í³¬í³±í³¶í³»í³Àí³Æí´£í´¨í´­í´³í´¸í´½í´Âí´Çíµ¥íµªíµ¯íµ´íµ¹íµ¿íµÄî¥°î¥¶î¥»î¥Àî¥Æî¦£î¦¨î¦­î¦³î¦¸î¦½î¦Ãî¦Èî§¥î§«î§°î§µî§»î§Àî§Åî¬Çî­¤î­ªî­¯î­´î­ºî­¿î­Äî®¢î®§î®¬î°¡î°§î°¬î°±î°¶î°¼î°Áî°Æî±¤î±©î±®î±´î±¹î±¾î±Äî²¡î²¦î²«î²±î²¶î²»î²Áî²Æî³£î³©î³®î³³î³¹î³¾î³Ãî´¡î´¦î´«î´°î´¶î´»î´Àî´Æîµ£îµ¨îµ®îµ³îµ¸îµ¾îµÃî¶µî¶»ï¥©ï¥®ï¥´ï¥¹ï¥¾ï¥Äï¦¡ï¦§ï¦¬ï¦±ï¦·ï¦¼ï¦Âï¦Çï§¥ï§ªï§¯ï§µï§ºï§Àï§Åï¨¢ï¨¨ï­¨ï­®ï­³ï­¸ï­¾ï­Ãï®¡ï®¦ï°¢ï°§ï°­ï°²ï°·ï°½ï°Âï°Èï±¥ï±ªï±°ï±µï±»ï±Àï±Æï²£ï²¨ï²®ï²³ï²¹ï²¾ï²Ãï³¡ï³¦ï³¬ï³±ï³·ï³¼ï³Áï³Çï´¤ï´ªï´¯ï´´ï´ºï´¿ï´Åïµ¢ïµ§ïµ­ïµ²ïµ¸ïµ½ï¶°ï¶Àï¶Æï·£ð¥§ð¥¬ð¥²ð¥·ð¥½ð¥Âð¥Èð¦¥ð¦«ð¦°ð¦¶ð¦»ð¦Áð¦Æð§¤ð§©ð§¯ð§µð§ºð§Àð§Åð¨£ð¨¨ð­§ð­·ð­½ð­Ãð­Èð®¦ð¯Àð°£ð°¨ð°®ð°³ð°¹ð°¾ð°Äð±¢ð±§ð±­ð±²ð±¸ð±½ð±Ãð±Èð²¦ð²«ð²±ð²¶ð²¼ð²Áð²Çð³¤ð³ªð³¯ð³µð³ºð³Àð³Åð´£ð´©ð´®ð´´ð´¹ð´¿ð´Äðµ¢ðµ§ðµ­ðµ²ðµ¸ðµ½ðµÃð¶±ð·¤ð·ªñ¥¥ñ¥ªñ¥°ñ¥µñ¥»ñ¥Áñ¥Æñ¦¤ñ¦ªñ¦¯ñ¦µñ¦»ñ¦Àñ¦Æñ§¤ñ§©ñ§¯ñ§´ñ§ºñ§Àñ§Åñ¨£ñ¬Èñ­¦ñ­¬ñ­±ñ®±ñ®¶ñ¯¥ñ¯°ñ¯¶ñ¯¼ñ¯Áñ¯Çñ°¤ñ°ªñ°°ñ°µñ°»ñ°Áñ±¯ñ±µñ±»ñ±Àñ±Æñ²£ñ²©ñ²¯ñ²´ñ²ºñ²Àñ²Åñ³£ñ³©ñ³®ñ³´ñ³¹ñ³¿ñ³Åñ´¢ñ´¨ñ´®ñ´³ñ´¹ñ´¿ñ´Äñµ¢ñµ¨ñµ­ñµ³ñµ¸ñ¶­ñ¶²ñ·¬ò¥£ò¥¨ò¥®ò¥´ò¥ºò¥¿ò¥Åò¦£ò¦©ò¦®ò¦´ò¦ºò¦Àò¦Åò§£ò§©ò§¯ò§µò§ºò§Àò§Æò¨¤ò¨©ò¬Èò­¦ò­«ò­±ò®¦ò¯¡ò¯²ò¯¸ò¯½ò¯Ãò°¡ò°§ò°¬ò°²ò°¸ò°¾ò°Ãò±­ò±³ò±¸ò±¾ò±Äò²¢ò²§ò²­ò²³ò²¹ò²¾ò²Äò³¢ò³¨ò³®ò³³ò³¹ò³¿ò³Åò´¢ò´¨ò´®ò´´ò´¹ò´¿ò´Åòµ£òµ©òµ®òµ´òµºòµÀò¶©ò¶¯ò·¯ó¤Èó¥¦ó¥¬ó¥²ó¥¸ó¥¾ó¥Äó¦¢ó¦¨ó¦®ó¦´ó¦¹ó¦¿ó¦Åó§£ó§©ó§¯ó§µó§»ó§Áó§Çó¨¥ó¨ªó¨°ó¬Çó­¥ó­«ó­±ó­·ó®³ó®¸ó®Äó¯¢ó¯¨ó¯®ó¯´ó¯Àó¯Æó°¤ó°¯ó°µó°»ó°Áó±±ó±·ó±¼ó±Âó±Èó²¦ó²¬ó²²ó²¸ó²¾ó²Äó³¢ó³¨ó³­ó³³ó³¹ó³¿ó³Åó´£ó´©ó´¯ó´µó´»ó´Áó´Æóµ¤óµªóµ°óµ¶óµ¼óµÂóµÈó¶¦ó¶¬ó¶²ó·­ô¤Æô¥¥ô¥«ô¥±ô¥·ô¥½ô¥Ãô¦¡ô¦§ô¦­ô¦³ô¦¹ô¦¿ô¦Åô§£ô§©ô§¯ô§µô§¼ô§Âô§Èô¨¦ô¨¬ô¨²ô¨¸ô¬Èô­¦ô­¬ô­²ô­¸ô®®ô®Àô®Æô¯¤ô¯ªô¯°ô°³ô°¹ô°¿ô±©ô±¯ô±µô±»ô±Áô±Çô²¥ô²¬ô²²ô²¸ô²¾ô²Äô³¢ô³¨ô³®ô³´ô³ºô³Àô³Æô´¤ô´ªô´°ô´¶ô´¼ô´Ãôµ¡ôµ§ôµ­ôµ³ôµ¹ôµ¿ôµÅô¶£ô¶©ô¶¯ô¶µô·«ô·±õ¤Åõ¥£õ¥©õ¥¯õ¥µõ¥¼õ¥Âõ¥Èõ¦¦õ¦­õ¦³õ¦¹õ¦¿õ¦Åõ§¤õ§ªõ§°õ§¶õ§¼õ§Ãõ¨¡õ¨§õ¨­õ¨´õ¨ºõ¨Àõ¨Æõ­³õ­¹õ­¿õ­Åõ®¤õ®ªõ®¼õ®Ãõ¯¡õ¯§õ¯­õ¯´õ°«õ°±õ°·õ°½õ±¢õ±¨õ±®õ±´õ±»õ±Áõ±Çõ²¥õ²«õ²²õ²¸õ²¾õ²Äõ³£õ³©õ³¯õ³µõ³»õ³Âõ³Èõ´¦õ´¬õ´³õ´¹õ´¿õ´Åõµ£õµªõµ°õµ¶õµ¼õµÃõ¶¡õ¶§õ¶­õ¶³õ¶ºõ¶Àõ¶Æõ·±ö¥¡ö¥§ö¥®ö¥´ö¥»ö¥Áö¥Çö¦¦ö¦¬ö¦³ö¦¹ö¦¿ö¦Æö§¤ö§«ö§±ö§·ö§¾ö§Äö¨£ö¨©ö¨¯ö¨¶ö¨¼ö¨Ãö©¡ö©®ö­´ö­ºö­Áö­Çö®¦ö®¬ö®²ö®¹ö®¿ö®Æö¯¤ö¯ªö¯±ö¯·ö¯Äö°©ö°¯ö°¶ö°¼ö°Âö±®ö±´ö±ºö±Áö±Çö²¦ö²¬ö²²ö²¹ö²¿ö²Æö³¤ö³ªö³±ö³·ö³¾ö³Äö´¢ö´©ö´¯ö´¶ö´¼ö´Âöµ¡öµ§öµ®öµ´öµºöµÁöµÇö¶¦ö¶¬ö¶²ö¶¹ö¶¿ö¶Æ÷¤Ç÷¥¦÷¥¬÷¥³÷¥º÷¥À÷¥Ç÷¦¥÷¦¬÷¦³÷¦¹÷¦À÷¦Æ÷§¥÷§«÷§²÷§¹÷§¿÷§Æ÷¨¤÷¨«÷¨²÷¨¸÷¨¿÷¨Å÷­¯÷­¶÷­½÷­Ã÷®¢÷®¨÷®¯÷®µ÷®¼÷®Ã÷¯¡÷¯¨÷¯®÷¯µ÷¯¼÷¯Â÷°¡÷°§÷°®÷°µ÷°»÷°Â÷°È÷±§÷±®÷±´÷±»÷±Á÷±È÷²¦÷²­÷²´÷²º÷²Á÷²Ç÷³¦÷³­÷³³÷³º÷³À÷³Ç÷´¦÷´¬÷´³÷´¹÷´À÷´Ç÷µ¥÷µ¬÷µ²÷µ¹÷µ¿÷µÆ÷¶¥÷¶«÷¶²÷¶¸÷¶¿÷¶Æ÷·¤÷·±ø¥¤ø¥«ø¥²ø¥¹ø¥¿ø¥Æø¦¥ø¦¬ø¦³ø¦¹ø¦Àø¦Çø§¦ø§­ø§³ø§ºø§Áø§Èø¨§ø¨­ø¨´ø¨»ø©§ø©µø©¼ø­²ø­¸ø­¿ø­Æø®¥ø®¬ø®²ø®¹ø®Àø®Çø¯¦ø¯¬ø¯³ø¯ºø¯Áø¯Èø°¦ø°­ø°´ø°»ø°Âø°Èø±§ø±®ø±µø±¼ø±Âø²¡ø²¨ø²¯ø²¶ø²¼ø²Ãø³¢ø³©ø³°ø³¶ø³½ø³Äø´£ø´ªø´°ø´·ø´¾ø´Åøµ¤øµªøµ±øµ¸øµ¿øµÆø¶¤ø¶«ø¶²ø¶¹ø¶Àø¶Æø·¥ù¤½ù¤Äù¥£ù¥ªù¥±ù¥¸ù¥¿ù¥Æù¦¥ù¦¬ù¦³ù¦ºù¦Áù¦Èù§§ù§®ù§µù§¼ù§Ãù¨¢ù¨©ù¨°ù¨·ù¨¾ù¨Åù©¤ù©¬ù­­ù­´ù­»ù­Âù®¡ù®¨ù®¯ù®¶ù®½ù®Åù¯¤ù¯«ù¯²ù¯¹ù¯Àù¯Çù°¦ù°­ù°´ù°»ù°Âù±¡ù±¨ù±¯ù±¶ù±½ù±Äù²£ù²ªù²±ù²¸ù²¿ù²Æù³¥ù³¬ù³³ù³ºù³Áù³Èù´§ù´¯ù´¶ù´½ù´Äùµ£ùµªùµ±ùµ¸ùµ¿ùµÆù¶¥ù¶¬ù¶³ù¶ºù¶Áù¶Èù·§ú¤»ú¤Âú¥¡ú¥©ú¥°ú¥·ú¥¾ú¥Æú¦¥ú¦¬ú¦´ú¦»ú¦Âú§¡ú§©ú§°ú§·ú§¿ú¨¥ú¨¬ú¨´ú¨»ú¨Âú©¢ú©©ú©°ú©·ú­¢ú­©ú­°ú­¸ú­Æú®¥ú®­ú®´ú®»ú®Ãú¯¢ú¯©ú¯°ú¯¸ú¯¿ú¯Æú°¦ú°­ú°´ú°»ú°Ãú±¢ú±©ú±±ú±¸ú±¿ú±Æú²¦ú²­ú²´ú²¼ú²Ãú³¢ú³©ú³±ú³¸ú³¿ú³Çú´¦ú´­ú´´ú´¼ú´Ãúµ¢úµªúµ±úµ¸úµ¿úµÇú¶¦ú¶­ú¶µú¶¼ú¶Ãú·¢ú·ªú·±ú¸µû¤¹û¤Àû¤Èû¥§û¥¯û¥¶û¥¾û¥Æû¦¥û¦­û¦´û¦¼û¦Ãû§£û§«û§²û§ºû¨¨û¨°û¨·û¨¿û¨Çû©¦û©®û©µû¬Åû­´û®ªû®²û®¹û®Áû¯¡û¯¨û¯°û¯·û¯¿û¯Æû°¦û°­û°µû°½û°Äû±¤û±«û±³û±ºû±Âû²¢û²©û²±û²¸û²Àû²Çû³§û³®û³¶û³¾û³Åû´¥û´¬û´´û´»û´Ãûµ£ûµªûµ²ûµ¹ûµÁûµÈû¶¨û¶¯û¶·û¶¿û¶Æû·¦û¸³û¸ºü¤¯ü¤·ü¤¾ü¤Æü¥¦ü¥®ü¥¶ü¥¾ü¥Æü¦¦ü¦­ü¦µü¦½ü¦Åü§¥ü§­ü§µü¨¬ü¨´ü¨¼ü¨Äü©¤ü©«ü­©ü®¨ü®°ü¯§ü¯¯ü¯·ü¯¿ü¯Çü°§ü°¯ü°¶ü°¾ü°Æü±¦ü±®ü±¶ü±¾ü±Æü²¥ü²­ü²µü²½ü²Åü³¥ü³­ü³´ü³¼ü³Äü´¤ü´¬ü´´ü´¼ü´Äüµ£üµ«üµ³üµ»üµÃü¶£ü¶«ü¶²ü¶ºü¶Âü¸±ü¸¹ý¢Ãý¤¬ý¤´ý¤½ý¤Åý¥¥ý¥­ý¥µý¥¾ý¥Æý¦¦ý¦®ý¦·ý¦¿ý¦Çý§§ý¨°ý¨¹ý¨Áý©¡ý©©ý­¥ý­­ý®®ý®¶ý¯¯ý¯¸ý¯Àý¯Èý°¨ý°°ý°¹ý°Áý±¡ý±©ý±±ý±ºý±Âý²¢ý²ªý²²ý²»ý²Ãý³£ý³«ý³³ý³¼ý³Äý´¤ý´¬ý´´ý´½ý´Åýµ¥ýµ­ýµµýµ¾ýµÆý¶¦ý¶®ý¶¶ý¶¿ý¶Çý·§ý¸°ý¸¹ý¸Áþ¢¬þ¢µþ¢¾þ¤¡þ¤ªþ¤²þ¤»þ¤Ãþ¥¤þ¥­þ¥µþ¥¾þ¥Æþ¦§þ¦¯þ¦¸þ¦Áþ§¡þ¨¤þ¨­þ¨µþ¨¾þ¨Æþ®¤þ®­þ®¶þ¯§þ¯°þ¯¸þ¯Áþ°¢þ°ªþ°³þ°»þ°Äþ±¤þ±­þ±¶þ±¾þ±Çþ²§þ²°þ²¹þ²Áþ³¢þ³ªþ³³þ³»þ³Äþ´¥þ´­þ´¶þ´¾þ´Çþµ§þµ°þµ¹þµÁþ¶¢þ¶ªþ¶³þ¶¼þ¶Äþ·¥þ·­þ¸¹ÿ¢¦ÿ¢¯ÿ¢¸ÿ¢Áÿ£¢ÿ£´ÿ£½ÿ£Æÿ¤§ÿ¤°ÿ¤¹ÿ¤Âÿ¥£ÿ¥¬ÿ¥µÿ¥¾ÿ¥Çÿ¦¨ÿ¦±ÿ¦ºÿ¦Ãÿ¨©ÿ¨²ÿ¨»ÿª³ÿ®£ÿ®¬ÿ®µÿ®¾ÿ¯¨ÿ¯ºÿ¯Ãÿ°¤ÿ°­ÿ°¶ÿ°¿ÿ°Èÿ±©ÿ±²ÿ±»ÿ±Äÿ²¥ÿ²®ÿ²·ÿ²Àÿ³¡ÿ³ªÿ³³ÿ³¼ÿ³Åÿ´¦ÿ´¯ÿ´¸ÿ´Áÿµ¢ÿµ«ÿµ´ÿµ½ÿµÆÿ¶§ÿ¶°ÿ¶¹ÿ¶Âÿ·£ÿ·¬ÿ·µÿ·¾ÿ·Çÿ¸¨ÿ¸Ãÿ¹¤ÿ¹­Ā¢¨Ā¢²Ā¢»Ā¢ÅĀ£¦Ā£°Ā£¹Ā£ÃĀ¤¤Ā¤®Ā¤·Ā¤ÀĀ¥¢Ā¥«Ā¥µĀ¥¾Ā¥ÈĀ¦©Ā¦³Ā¦¼Ā¦ÆĀ¨¥Ā¨®ĀªªĀª´Ā®¢Ā®«Ā®µĀ¯©Ā¯²Ā¯¼Ā¯ÅĀ°§Ā°°Ā°ºĀ°ÃĀ±¥Ā±®Ā±¸Ā±ÁĀ²£Ā²¬Ā²¶Ā²¿Ā²ÈĀ³ªĀ³³Ā³½Ā³ÆĀ´¨Ā´±Ā´»Ā´ÄĀµ¦Āµ¯Āµ¹ĀµÂĀ¶¤Ā¶­Ā¶¶Ā¶ÀĀ·¡Ā·«Ā·´Ā·¾Ā·ÇĀ¸©Ā¸²Ā¸¼Ā¸ÅĀ¹§Ā¹°Ā¹ºā¢µā¢¿ā£¡ā£«ā£µā£¿ā¤¡ā¤«ā¤µā¤¿ā¥¡ā¥«ā¥µā¥¿ā¦¡ā¦«ā¦µā¦¿ā§¡ā§µā©¡āª¡āª«āªµā®«ā®µā®¿ā¯«ā¯µā¯¿ā°¡ā°«ā°µā°¿ā±¡ā±«ā±µā±¿ā²¡ā²«ā²µā²¿ā³¡ā³«ā³µā³¿ā´¡ā´«ā´µā´¿āµ¡āµ«āµµāµ¿ā¶¡ā¶«ā¶µā¶¿ā·¡ā·«ā·µā·¿ā¸¡ā¸«ā¸µā¸¿ā¹¡ā¹«ā¹µā¹¿Ă¡¡Ă¢£Ă¢®Ă¢¹Ă¢ÃĂ£¦Ă£°Ă£»Ă£ÆĂ¤¨Ă¤³Ă¤½Ă¤ÈĂ¥«Ă¥µĂ¥ÀĂ¦¢Ă¦­Ă¦¸Ă¦ÂĂ§¥Ă§¯Ă§ºĂ¨§Ă¨²Ă¨¼Ăª¡Ăª¬Ăª¶Ă¬¦Ă¬±Ă®µĂ®ÀĂ¯­Ă¯¸Ă¯ÂĂ°°Ă°ºĂ°ÅĂ±§Ă±²Ă±½Ă±ÇĂ²ªĂ²´Ă²¿Ă³¢Ă³¬Ă³·Ă³ÁĂ´¤Ă´®Ă´¹Ă´ÄĂµ¦Ăµ±Ăµ»ĂµÆĂ¶©Ă¶³Ă¶¾Ă¶ÈĂ·«Ă·¶Ă·ÀĂ¸£Ă¸­Ă¸¸Ă¸ÃĂ¹¥Ă¹°Ă¹ºĂ¹Åă¡¡ă¡¬ă¡¸ă¢±ă¢½ă¢Èă£«ă£·ă£Âă¤¥ă¤°ă¤¼ă¤Çă¥ªă¥¶ă¥Áă¦¤ă¦¯ă¦»ă¦Æă§©ă§´ă§Àă¨ºă¨Åă©¨ăª¢ăª­ăª¹ăªÄă®·ă®Âă¯¥ă¯°ă¯¼ă¯Çă°ªă°Áă±¤ă±¯ă±»ă±Æă²©ă²´ă²Àă³£ă³®ă³ºă³Åă´¨ă´³ă´¿ăµ¢ăµ­ăµ¹ăµÄă¶§ă¶²ă¶¾ă·¡ă·¬ă·¸ă·Ãă¸¦ă¸±ă¸½ă¸Èă¹«ă¹·ă¹ÂĄ¡¡Ą¢©Ą¢µĄ¢ÁĄ£¦Ą£²Ą£¾Ą¤¢Ą¤®Ą¤ºĄ¤ÆĄ¥ªĄ¥¶Ą¦¦Ą¦¾Ą§¢Ą§¯Ą§»Ą¨·Ąª£Ąª¯Ąª»ĄªÇĄ««Ą®ÄĄ¯¨Ą¯µĄ¯ÁĄ°¥Ą±¹Ą±ÅĄ²µĄ²ÁĄ³¥Ą³±Ą³¾Ą´¢Ą´®Ą´ºĄ´ÆĄµªĄµ¶ĄµÂĄ¶¦Ą¶²Ą¶¾Ą·¢Ą·®Ą·ºĄ·ÇĄ¸«Ą¸·Ą¸ÃĄ¹§Ą¹³Ą¹¿ą¢­ą¢ºą¢Çą£¬ą¥·ą¥Äą¦©ą¦Ãą§Âą¨§ą¨´ą©Àąª¥ąª²ąª¿ą«¤ą«±ą«¾ą®Èą¯­ą²ªą²·ą²Äą³©ą³¶ą³Ãą´¨ą´µą´Âąµ§ąµ´ąµÁą¶¦ą¶³ą¶Àą·¥ą·²ą·¿ą¸¤ą¸±ą¹°Ć¤ÄĆ¥ªĆ¥¸Ć¥ÆĆ¦ºĆ¦ÈĆ§®Ć§½Ć¨£Ć©ÁĆª§ĆªµĆªÃĆ«©Ć«·Ć«ÅĆ±©Ć²«Ć²ÇĆ³­Ć³»Ć´¡Ć´¯Ć´½Ćµ¤Ćµ²ĆµÀĆ¶¦Ć·¶Ć·Äć¥ªć§Æć©Ãćªªćª¹ć«¡ć«°ć«Àć³³ć³Âć´ªć´¹ćµ¡ćµ°ćµ¿ć¶§Ĉ¥»Ĉ¦ÆĈ§¯Ĉ§ÀĈ©ÅĈª®Ĉª¿Ĉ«¨Ĉ«¹Ĉ¬¢Ĉ±¶Ĉ³»Ĉ´¤Ĉ´µĈ´ÆĈ·Äĉ¥Åĉ©¡ĉ©³ĉ©Åĉª®ĉªÀĉ«ªĉ«¼ĉ´·ĉµ¡';
+const LAND=[];for(let i=0;i<RAW.length;i+=3){const li=RAW.charCodeAt(i)-161,lo=(RAW.charCodeAt(i+1)-161)*40+(RAW.charCodeAt(i+2)-161);LAND.push([li*1.6-90,lo/1000*360-180])}
+const HUB={name:'Dhaka, Bangladesh',lat:23.81,lon:90.41,tz:'Asia/Dhaka',hub:true};
+const SITES=[
+ {name:'New York',zone:'US Eastern',lat:40.71,lon:-74.01,tz:'America/New_York'},
+ {name:'Chicago',zone:'US Central',lat:41.88,lon:-87.63,tz:'America/Chicago'},
+ {name:'Denver',zone:'US Mountain',lat:39.74,lon:-104.99,tz:'America/Denver'},
+ {name:'San Francisco',zone:'US Pacific',lat:37.77,lon:-122.42,tz:'America/Los_Angeles'},
+ {...HUB,zone:'Delivery hub'}];
+const cv=$('globe'),cx=cv.getContext('2d'),mv=$('mv');
+let W=0,H=0,R=0,lon0=-60,lat0=20,tLon=null,tLat=null,sel=0,drag=null,idle=0,run=false,tk=0;
+const rad=Math.PI/180;
+const toV=(la,lo)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)];
+const proj=(la,lo,alt=1)=>{const d=(lo-lon0)*rad,l=la*rad,p=lat0*rad;let x=Math.cos(l)*Math.sin(d),y=Math.sin(l),z=Math.cos(l)*Math.cos(d);const y2=y*Math.cos(p)-z*Math.sin(p),z2=y*Math.sin(p)+z*Math.cos(p);return[W/2+x*R*alt,H*.47-y2*R*alt,z2,Math.hypot(x,y2)*alt]};
+const dist=(a,b)=>{const q=Math.sin((b.lat-a.lat)*rad/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((b.lon-a.lon)*rad/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))};
+function arc(a,b,n=64){const A=toV(a.lat,a.lon),B=toV(b.lat,b.lon),om=Math.acos(A[0]*B[0]+A[1]*B[1]+A[2]*B[2]),pts=[];
+  for(let i=0;i<=n;i++){const t=i/n,s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om),v=[A[0]*s1+B[0]*s2,A[1]*s1+B[1]*s2,A[2]*s1+B[2]*s2];
+    pts.push([Math.asin(v[1])/rad,Math.atan2(v[0],v[2])/rad,1+.16*Math.sin(Math.PI*t)])}return pts}
+const ARCS=SITES.slice(0,4).map(s=>arc(s,HUB));
+function size(){const D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);R=Math.min(W*.36,H*.38)}
+function draw(){
+  if(!run)return;tk++;
+  if(tLon!==null){let d=((tLon-lon0+540)%360)-180;lon0+=d*.06;lat0+=(tLat-lat0)*.06;if(Math.abs(d)<.05&&Math.abs(tLat-lat0)<.05)tLon=null}
+  else if(!drag&&++idle>180&&!RM)lon0+=.05;
+  cx.clearRect(0,0,W,H);
+  const g=cx.createRadialGradient(W/2,H*.47,R*.6,W/2,H*.47,R*1.35);g.addColorStop(0,'rgba(139,123,255,.0)');g.addColorStop(.72,'rgba(139,123,255,.14)');g.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.beginPath();cx.arc(W/2,H*.47,R,0,7);cx.fillStyle='#04050A';cx.fill();cx.strokeStyle='rgba(159,232,255,.25)';cx.lineWidth=1;cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.05)';
+  for(let la=-60;la<=60;la+=30){cx.beginPath();let f=true;for(let lo=-180;lo<=180;lo+=4){const p=proj(la,lo);if(p[2]>0){f?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]);f=false}else f=true}cx.stroke()}
+  for(let lo=-180;lo<180;lo+=30){cx.beginPath();let f=true;for(let la=-90;la<=90;la+=4){const p=proj(la,lo);if(p[2]>0){f?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]);f=false}else f=true}cx.stroke()}
+  for(const [la,lo] of LAND){const p=proj(la,lo);if(p[2]<=0)continue;cx.fillStyle=`rgba(190,200,235,${.15+p[2]*.6})`;const s=1.1+p[2]*1.1;cx.fillRect(p[0]-s/2,p[1]-s/2,s,s)}
+  ARCS.forEach((A,i)=>{const on=sel===i||sel===4;cx.lineWidth=on?1.8:1;
+    const gr=cx.createLinearGradient(...proj(A[0][0],A[0][1]).slice(0,2),...proj(A[A.length-1][0],A[A.length-1][1]).slice(0,2));gr.addColorStop(0,`rgba(159,232,255,${on?.9:.22})`);gr.addColorStop(1,`rgba(255,158,199,${on?.9:.22})`);cx.strokeStyle=gr;
+    cx.beginPath();let f=true;for(const [la,lo,al] of A){const p=proj(la,lo,al);if(p[2]>0||p[3]>1){f?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]);f=false}else f=true}cx.stroke();
+    if(on&&!RM){const k=Math.floor((tk*.6+i*20)%A.length),[la,lo,al]=A[k],p=proj(la,lo,al);if(p[2]>0||p[3]>1){cx.fillStyle='#fff';cx.shadowColor='#9FE8FF';cx.shadowBlur=14;cx.beginPath();cx.arc(p[0],p[1],2.6,0,7);cx.fill();cx.shadowBlur=0}}
+  });
+  SITES.forEach((s,i)=>{const p=proj(s.lat,s.lon);if(p[2]<=0)return;const c=s.hub?'255,158,199':'159,232,255',on=i===sel;
+    const pr=on?8+Math.sin(tk*.08)*3:0;
+    if(on){cx.strokeStyle=`rgba(${c},.6)`;cx.lineWidth=1;cx.beginPath();cx.arc(p[0],p[1],10+pr,0,7);cx.stroke()}
+    cx.fillStyle=`rgb(${c})`;cx.beginPath();cx.arc(p[0],p[1],on?5:3.5,0,7);cx.fill();
+    if(on||s.hub){cx.font='500 13px Geist,sans-serif';cx.fillStyle=on?'#F2F4F8':'rgba(242,244,248,.6)';cx.fillText(s.name,p[0]+12,p[1]-12)}});
+  requestAnimationFrame(draw);
+}
+const fmt=(tz,opt)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,...opt});
+const offset=tz=>{const p=fmt(tz,{timeZoneName:'shortOffset'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName');return p?p.value.replace('GMT','UTC'):''};
+function dhakaOf(tz,h){const now=new Date(),parts=fmt(tz,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(now),o=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  const local=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour%24),diff=local-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours());
+  const t=Date.UTC(+o.year,+o.month-1,+o.day,h)-diff;return fmt('Asia/Dhaka',{hour:'numeric',minute:'2-digit'}).format(new Date(t))}
+function hud(){const s=SITES[sel];$('hName').textContent=s.hub?s.name:`${s.name} · ${s.zone}`;
+  $('hCoord').textContent=`${Math.abs(s.lat).toFixed(2)}° ${s.lat>=0?'N':'S'}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon>=0?'E':'W'}`;
+  $('hTime').textContent=fmt(s.tz,{hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());$('hUtc').textContent=offset(s.tz);
+  if(s.hub){$('hDist').textContent='Home base';$('hOvLab').textContent='Partner on site —';$('hOv').textContent='Qubit Solution Lab'}
+  else{const d=dist(s,HUB);$('hDist').textContent=`${Math.round(d).toLocaleString('en-US')} km · ${Math.round(d*.621371).toLocaleString('en-US')} mi`;$('hOvLab').textContent='Your 9 AM–6 PM in Dhaka —';$('hOv').textContent=`${dhakaOf(s.tz,9)} – ${dhakaOf(s.tz,18)}`}}
+function brief(){const s=SITES[sel];
+  $('bc').innerHTML=s.hub?`<span class="tag">Delivery hub</span><h3>Dhaka, Bangladesh</h3><p>Engineering and design capacity for Aetherix projects is delivered from Dhaka together with our strategic and implementation partner, Qubit Solution Lab.</p><dl><dt>Implementation</dt><dd>Qubit Solution Lab</dd><dt>Creative</dt><dd>PulseMotive</dd><dt>Local time</dt><dd>${esc(fmt(s.tz,{hour:'numeric',minute:'2-digit'}).format(new Date()))}</dd></dl><p>Your contract, invoices and support remain with Aetherix.</p><a href="#partner">About our partners</a>`
+  :`<span class="tag">US client time zone</span><h3>${esc(s.zone)}</h3><p>Shown for ${esc(s.name)}. Your project lead schedules live calls inside your business day and confirms a daily overlap window in your statement of work.</p><dl><dt>Your 9 AM</dt><dd>${esc(dhakaOf(s.tz,9))} in Dhaka</dd><dt>Your 6 PM</dt><dd>${esc(dhakaOf(s.tz,18))} in Dhaka</dd><dt>Distance</dt><dd>${Math.round(dist(s,HUB)).toLocaleString('en-US')} km to the hub</dd></dl><p>Asynchronous updates are posted to your Slack, Jira or email before your morning starts.</p><a href="#contact">Request a quote</a>`}
+function pick(i,fly=true){sel=(i+SITES.length)%SITES.length;const s=SITES[sel];if(fly){tLon=s.lon;tLat=Math.max(-30,Math.min(40,s.lat*.8))}
+  document.querySelectorAll('.site').forEach((b,j)=>b.setAttribute('aria-pressed',j===sel));hud();if($('brief').classList.contains('on'))brief()}
+$('sites').innerHTML=SITES.map((s,i)=>`<button type="button" class="site${s.hub?' hub':''}" aria-pressed="false" data-i="${i}"><i></i>${esc(s.hub?'Dhaka hub':s.zone)}</button>`).join('');
+$('sites').addEventListener('click',e=>{const b=e.target.closest('.site');if(b)pick(+b.dataset.i)});
+$('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);
+$('open').onclick=()=>{brief();$('brief').classList.add('on');$('bx').focus()};
+$('bx').onclick=()=>{$('brief').classList.remove('on');$('open').focus()};
+mv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')pick(sel-1);if(e.key==='ArrowRight')pick(sel+1);if(e.key==='Escape')$('brief').classList.remove('on')});
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,l:lon0,a:lat0};tLon=null;idle=0;mv.classList.add('touched');cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;lon0=drag.l-(e.clientX-drag.x)*.35;lat0=Math.max(-60,Math.min(60,drag.a+(e.clientY-drag.y)*.3))});
+const end=()=>{drag=null;idle=0};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+const gro=new ResizeObserver(size);gro.observe(cv);size();
+const gvis=new IntersectionObserver(([e])=>{const w=run;run=e.isIntersecting;if(run&&!w)requestAnimationFrame(draw)});gvis.observe(mv);
+pick(0);setInterval(hud,1000);
+}
+
+/* ---------- content ---------- */
+const words=['Custom software','Cloud architecture','Data engineering','AI solutions','Mobile apps','Cybersecurity','DevOps','Analytics','Managed IT','Modernization'];
+$('tk').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const C=[
+ ['Custom software','Web platforms, mobile apps and internal tools, designed with your users and handed over with documentation.',['Web apps','iOS and Android','APIs','Modernization'],'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'],
+ ['AI and machine learning','Assistants, document processing, forecasting and search over your own data, for defined business tasks.',['LLM apps','RAG','Forecasting','Document AI'],'<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M5 19l2.5-2.5M16.5 7.5 19 5"/><circle cx="12" cy="12" r="3.5"/>'],
+ ['Cloud and DevOps','Migration to AWS, Azure or Google Cloud, plus automated builds, releases and cost reviews.',['Migration','Kubernetes','CI/CD','Cost control'],'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z"/>'],
+ ['Data and analytics','Pipelines, warehouses and dashboards that give your leaders one trusted set of numbers.',['Data engineering','Power BI','Databricks','KPI design'],'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],
+ ['Security reviews','Application and cloud configuration reviews with a written report and a prioritized fix list.',['App review','Cloud hardening','Access control','Secure SDLC'],'<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/>'],
+ ['Support and maintenance','Monitoring, updates and bug fixes for systems we build or take over, on a monthly plan.',['Monitoring','Updates','Bug fixes','Monthly reports'],'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10l2 2 3-3 3 3 2-2"/>']];
+$('grid').innerHTML=C.map(([t,d,g,i])=>`<article class="cap"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${d}</p><ul class="chips">${g.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const grid=$('grid');
+grid.addEventListener('pointermove',e=>{for(const c of grid.children){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+grid.addEventListener('pointerleave',()=>{for(const c of grid.children)c.style.setProperty('--mx','-999px')});
+
+const T=[
+ ['Project delivery','Fixed orbit','A defined outcome with a fixed scope and a fixed price in USD. Weekly demos, then a documented handover.',[['Fixed scope',.9],['Flexibility',.4],['Speed to start',.8]],'A new product, an MVP, a migration or an integration with a clear finish line.'],
+ ['Dedicated team','Free flight','Engineers, QA and a delivery lead who work in your tools, billed monthly at an agreed rate per role.',[['Fixed scope',.35],['Flexibility',.95],['Speed to start',.65]],'A growing roadmap and in-house leaders who need more hands they can trust.'],
+ ['Managed services','Station keeping','We monitor, update and fix what you run, for a fixed monthly fee and agreed response times.',[['Fixed scope',.7],['Flexibility',.6],['Always on',1]],'Production systems, cloud environments and data pipelines that must stay healthy.']];
+$('pl').innerHTML=T.map(([n,k,d,m,b])=>`<button type="button" class="path glowb" aria-pressed="false" data-v="${n}"><span class="top"><span class="k">${k}</span><span class="rad"></span></span><h3>${n}</h3><p>${d}</p><span style="display:grid;gap:10px">${m.map(([l,v])=>`<span class="meter"><span>${l}</span><b><i style="--v:${v}"></i></b></span>`).join('')}</span><span class="best">Best for: ${b}</span></button>`).join('');
+$('pl').addEventListener('click',e=>{const b=e.target.closest('.path');if(!b)return;document.querySelectorAll('.path').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tr').value=b.dataset.v;$('pk').textContent=`Selected: ${b.dataset.v}. It is already filled in on your quote request.`});
+
+const PR=[
+ ['Project delivery','Fixed price, billed by milestone','One total price in USD for an agreed scope.',['Price set in your written quote','Invoiced at milestones listed in the statement of work','Changes are quoted in writing before work starts']],
+ ['Dedicated team','Monthly, billed in advance','A flat monthly rate per role in USD.',['Team size and rates set in your quote','Billed at the start of each month','Cancel with 30 days written notice']],
+ ['Managed services','Monthly, billed in advance','A fixed monthly fee in USD for an agreed scope and response times.',['Scope and response times set in your quote','Billed at the start of each month','Cancel with 30 days written notice']]];
+$('price').innerHTML=PR.map(([t,b,d,l])=>`<article class="plan"><span class="bill">${b}</span><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const Q=[['Discover','A free 30-minute call, then a short workshop on your goals, users, systems and constraints.','Free scoping call'],['Quote','A written quote with scope, deliverables, timeline and the total in USD.','You approve before any charge'],['Build','Two-week sprints with a live demo at the end of each. You see progress, not status reports.','Working software every sprint'],['Hand over and support','Delivery to your repositories with documentation. Continue with a support plan, or take it in-house.','Your choice after launch']];
+$('sq').insertAdjacentHTML('beforeend',Q.map(([t,d,s],i)=>`<li><div class="n">${i+1}</div><small>Stage ${i+1} of 4</small><h3>${t}</h3><p>${d}</p><em>${s}</em></li>`).join(''));
+
+const I=[['Financial services','Internal tools, reporting and data platforms with audit trails built in.'],['Healthcare','Scheduling, patient-facing apps and data platforms designed around privacy requirements.'],['Retail and e-commerce','Storefronts, inventory and order systems that hold up on peak days.'],['Logistics','Tracking, routing and warehouse systems that connect your partners.'],['Nonprofits','Program management, donor data and field apps that work offline.'],['Education','Learning platforms, student portals and analytics for administrators.']];
+$('ins').innerHTML=I.map(([t,d])=>`<div class="ind"><h3>${t}</h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg><p>${d}</p></div>`).join('');
+
+const RL=[['Your hours, your tools','Your project lead schedules live calls inside your US business day, and the team works in your Slack, Jira and GitHub.','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['One accountable company','Your contract, invoices and support are with Aetherix, including work delivered with our partner.','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],['You own what you pay for','Code and deliverables are assigned to you as each related invoice is paid. Repositories live in your accounts from day one.','<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'],['Security by default','Least-privilege access, encrypted secrets and code review on every change.','<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/>'],['No surprise charges','Every charge comes from a signed quote or a written change request you approved.','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>']];
+$('rl').innerHTML=RL.map(([t,d,p])=>`<div class="rule"><span class="ic">${ic(p)}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const F=[['Where is your team located?','Aetherix serves US clients. Engineering is delivered by Aetherix together with our strategic and implementation partner, Qubit Solution Lab, in Dhaka, Bangladesh. Brand and campaign work is delivered with our creative agency partner, PulseMotive. Your contract and support stay with Aetherix.'],['How do you price work?','By written quote in USD. Projects are a fixed price billed by milestone. Teams and managed services are billed monthly in advance. See Pricing above.'],['How do I pay?','Through the secure payment link or the bank details printed on our invoice. We never ask for card details by email, chat or web form.'],['Can I cancel?','Yes. Monthly services can be cancelled with 30 days written notice. Projects can be cancelled at any time; you pay for work completed. Details are in our Refund and Cancellation Policy.'],['Who owns the code?','You do. Rights in deliverables transfer to you as each related invoice is paid, as set out in our Terms.'],['How do you handle security and confidentiality?','We sign NDAs on request, use least-privilege access and follow the requirements written into your statement of work.']];
+$('fq').innerHTML=F.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const needs=['Custom software','AI solution','Cloud and DevOps','Data and dashboards','Security review','Dedicated team','Support plan'];
+$('needs').innerHTML=needs.map((n,i)=>`<input type="checkbox" id="n${i}" value="${n}"><label for="n${i}">${n}</label>`).join('');
+
+/* ---------- business identity rendering ---------- */
+$('facts').innerHTML=[
+ ['Legal name',G('legalName','legal name')],['Trading name',G('tradeName','trading name')],
+ ['State of formation',G('stateOfFormation','state of formation')],['Registration no.',G('registrationNo','state registration number')],
+ ['Registered office',G('registeredAddress','registered office address')],['Operating address',G('operatingAddress','operating address')],
+ ['Phone',G('phone','business phone')],['Email',`<a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>`],
+ ['Founder',`${esc(BIZ.founder)} (${esc(BIZ.founderNick)})`],['Partners','Qubit Solution Lab (implementation, Bangladesh) and PulseMotive (creative agency)']].filter(r=>r[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+$('vnick').textContent=BIZ.founderNick;$('vfull').textContent=BIZ.founder;$('vrole').textContent=`${BIZ.founderTitle}, Aetherix`;
+$('vq').innerHTML=BIZ.founderQuote.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ')+`<cite><b>${esc(BIZ.founder)} (${esc(BIZ.founderNick)})</b>, ${esc(BIZ.founderTitle)}</cite>`;
+$('vexp').textContent=BIZ.founderExp;
+$('vlink').innerHTML=BIZ.founderLink?`<a class="link" href="${esc(BIZ.founderLink)}" target="_blank" rel="noopener">Connect with ${esc(BIZ.founderNick)} on LinkedIn</a>`:'';
+$('pmlink').innerHTML=BIZ.pulseMotiveUrl?`<a class="link" href="${esc(BIZ.pulseMotiveUrl)}" rel="noopener" target="_blank">Visit PulseMotive</a>`:(BIZ.showGaps?'<mark class="gap">Add PulseMotive website</mark>':'Creative agency partner');
+{const ws=[...document.querySelectorAll('#vq .w')];
+ const lit=()=>{const r=$('vq').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=RM?ws.length:Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))};
+ addEventListener('scroll',lit,{passive:true});lit()}
+$('direct').innerHTML=[`<span>Email <a href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a></span>`,has('phone')?`<span>Phone ${BIZ.phone?`<a href="tel:${esc(BIZ.phone.replace(/[^+\d]/g,''))}">${esc(BIZ.phone)}</a>`:G('phone','business phone')}</span>`:'',has('operatingAddress')?`<span>Operating address ${G('operatingAddress','operating address')}</span>`:'',`<span>Support <a href="mailto:${esc(BIZ.supportEmail)}">${esc(BIZ.supportEmail)}</a></span>`].join('');
+$('fcontact').innerHTML=[`<li><a href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a></li>`,has('phone')?`<li>${G('phone','business phone')}</li>`:'',`<li><a href="#contact">Request a quote</a></li>`].join('');
+$('flegal').innerHTML=[`<div><strong style="color:var(--ink);font-weight:500">${G('legalName','legal name')}</strong><p>Trading as ${G('tradeName','trading name')}${has('stateOfFormation')?`. A ${G('stateOfFormation','state of formation')} limited liability company`:''}${has('registrationNo')?`, registration no. ${G('registrationNo','registration number')}`:''}.</p></div>`,
+ has('registeredAddress')?`<div><strong style="color:var(--ink);font-weight:500">Registered office</strong><p>${G('registeredAddress','registered office address')}</p></div>`:'',
+ has('operatingAddress')?`<div><strong style="color:var(--ink);font-weight:500">Operating address</strong><p>${G('operatingAddress','operating address')}</p></div>`:''].join('');
+$('copy').textContent=`© ${new Date().getFullYear()} ${BIZ.legalName||'Aetherix'}. All rights reserved.`;
+
+/* ---------- policies (hash routes) ---------- */
+const ent=()=>`${G('legalName','legal name')}${has('stateOfFormation')?`, a ${G('stateOfFormation','state of formation')} limited liability company`:''}`;
+const contactLine=()=>`email <a class="link" href="mailto:${esc(BIZ.email)}">${esc(BIZ.email)}</a>${has('phone')?` or call ${G('phone','business phone')}`:''}`;
+const DOCS={
+privacy:['Privacy Policy',()=>`
+<p>This policy explains what personal information ${ent()} ("Aetherix", "we") collects through ${esc(BIZ.domain)}, why we use it, who we share it with and how to contact us about it.</p>
+<h2>Information we collect</h2><ul><li>Details you send through our quote form or by email: your name, work email, company, the services you are interested in, your budget range and your project brief.</li><li>Information you share during calls and projects, such as business contact details and project materials.</li><li>Basic technical logs kept by our web host for security, such as IP address and browser type.</li></ul>
+<p>This website does not use advertising cookies or analytics trackers. We do not collect payment card details through this website.</p>
+<h2>How we use it</h2><ul><li>To reply to your request and prepare a quote.</li><li>To deliver, invoice and support services you purchase.</li><li>To keep the website secure and meet legal obligations.</li></ul><p>We do not sell personal information and do not use it for targeted advertising.</p>
+<h2>Who we share it with</h2><ul><li>Our strategic and implementation partner, Qubit Solution Lab (Bangladesh), when needed to deliver your project, and our creative agency partner, PulseMotive, when your project includes brand or campaign work. Both work under written confidentiality obligations.</li><li>Service providers that host our website, email and invoicing, only as needed to provide their service to us.</li><li>Authorities, when required by law.</li></ul>
+<h2>International transfers</h2><p>Because our delivery team works in Bangladesh, project information may be accessed from outside the United States. We share only what the work requires.</p>
+<h2>How long we keep it</h2><p>Enquiries that do not become projects are deleted within 24 months. Project and billing records are kept as long as needed for the contract and for tax and accounting law.</p>
+<h2>Your choices and rights</h2><p>You can ask us to access, correct or delete your personal information, or to stop contacting you. Depending on where you live, for example California, you may have additional rights under local law. To make a request, ${contactLine()}. We respond within 30 days.</p>
+<h2>Security</h2><p>We use access controls, encrypted connections (HTTPS) and least-privilege access to protect information. No method of transmission is completely secure.</p>
+<h2>Children</h2><p>Our services are for businesses and are not directed to children under 13.</p>
+<h2>Changes and contact</h2><p>We will post any changes on this page with a new effective date. Questions: ${contactLine()}.</p>`],
+terms:['Terms and Conditions',()=>`
+<p>These terms govern your use of ${esc(BIZ.domain)} and the purchase of services from ${ent()} ("Aetherix", "we"). By requesting a quote or signing a statement of work you agree to them.</p>
+<h2>Who we are</h2><p>Aetherix is the trading name of ${G('legalName','legal name')}${has('registrationNo')?`, registration no. ${G('registrationNo','registration number')}`:''}. Contact: ${contactLine()}.</p>
+<h2>Services</h2><p>We provide IT professional services: custom software, AI, cloud and DevOps, data and analytics, security reviews, and support and maintenance. The exact scope, deliverables, timeline and price of each engagement are set out in a written quote and a signed statement of work (SOW). If the SOW and these terms conflict, the SOW applies.</p>
+<h2>Subcontractors</h2><p>We may deliver work with our strategic and implementation partner, Qubit Solution Lab, our creative agency partner, PulseMotive, and other vetted subcontractors. Aetherix remains responsible to you for all work under your SOW.</p>
+<h2>Prices and payment</h2><ul><li>All prices are in US dollars (USD). Applicable taxes are shown separately on the invoice.</li><li>Project delivery: fixed price, invoiced at the milestones in your SOW.</li><li>Dedicated teams and managed services: invoiced monthly in advance.</li><li>Invoices are due within the period stated on the invoice. Payment is made only through the secure payment link or bank details printed on our invoice.</li><li>We may pause work on overdue accounts after written notice.</li></ul>
+<h2>Changes to scope</h2><p>Any change to scope, timeline or price is agreed in a written change request before work starts.</p>
+<h2>Acceptance</h2><p>You have 5 business days after each milestone delivery to accept it or report defects against the agreed scope. We fix reported defects at no extra charge. A milestone is treated as accepted if no defects are reported in that period.</p>
+<h2>Ownership</h2><p>On payment of each related invoice, we assign to you all rights in the deliverables created for you. We keep ownership of our pre-existing tools and know-how and grant you a perpetual licence to use any that are built into your deliverables. Open-source components remain under their own licences.</p>
+<h2>Confidentiality</h2><p>Each party keeps the other's confidential information private and uses it only for the engagement. We sign a separate NDA on request.</p>
+<h2>Cancellation and refunds</h2><p>See our <a class="link" href="#refunds">Refund and Cancellation Policy</a>, which forms part of these terms.</p>
+<h2>Warranties and liability</h2><p>We perform services with reasonable skill and care. Except as stated in your SOW, services are provided without other warranties. To the extent the law allows, our total liability under an engagement is limited to the fees you paid for that engagement in the 3 months before the claim, and neither party is liable for indirect or consequential losses.</p>
+<h2>Disputes and governing law</h2><p>We will first try to resolve any dispute in good faith; contact ${contactLine()}. These terms are governed by the laws of the State of ${G('stateOfFormation','state of formation')}, United States, and disputes are subject to the courts of that state.</p>
+<h2>Changes</h2><p>We may update these terms for future engagements by posting a new version here. Signed SOWs keep the terms in force when they were signed.</p>`],
+refunds:['Refund and Cancellation Policy',()=>`
+<p>This policy explains how cancellations and refunds work for services purchased from ${ent()}.</p>
+<div class="callout">We sell professional services, not physical goods, so there are no returns or shipping. Refunds work as described below.</div>
+<h2>Scoping calls and quotes</h2><p>Scoping calls and quotes are free. Nothing is charged until you sign a statement of work.</p>
+<h2>Project delivery (fixed price)</h2><ul><li>You may cancel a project at any time by written notice to ${esc(BIZ.email)}.</li><li>You pay for work completed up to the date of cancellation, measured against the milestones in your SOW.</li><li>Any amount you prepaid for work not yet started is refunded.</li></ul>
+<h2>Dedicated teams and managed services (monthly)</h2><ul><li>Cancel at any time with 30 days written notice. Service continues, and is billed, until the notice period ends.</li><li>If you prepaid a month that falls after the notice period ends, that month is refunded in full.</li><li>Partly used months within the notice period are not refunded.</li></ul>
+<h2>Billing errors and service failures</h2><p>If you are charged incorrectly, or if we fail to deliver work as agreed and do not fix it within 10 business days of written notice, contact us within 30 days of the invoice date. We will correct the charge or refund the affected amount.</p>
+<h2>How to request a refund</h2><ol><li>Email ${esc(BIZ.email)} with your company name, invoice number and the reason for the request.</li><li>We confirm receipt within 1 business day and give a decision within 5 business days.</li><li>Approved refunds are paid to the original payment method, or by bank transfer if that is not possible, within 10 business days of approval. Your bank may take a few more days to show the money.</li></ol>
+<h2>Exclusions</h2><p>Fees paid to third parties on your behalf with your approval, such as cloud hosting, software licences or app store fees, are not refundable by us.</p>
+<p>Questions: ${contactLine()}.</p>`],
+delivery:['Service Delivery Policy',()=>`
+<p>Aetherix delivers digital professional services. Nothing is shipped physically. This policy explains how and when you receive what you purchase from ${ent()}.</p>
+<h2>Before work starts</h2><ul><li>We reply to quote requests within 1 business day.</li><li>After a scoping call, we send a written quote, normally within 5 business days.</li><li>The start date is set in your signed statement of work (SOW).</li></ul>
+<h2>Onboarding</h2><p>In the first week we set up access to your tools, agree communication channels and confirm the daily overlap window with your US time zone.</p>
+<h2>How work is delivered</h2><ul><li>Code is delivered to repositories in your accounts, such as GitHub, GitLab or Bitbucket.</li><li>Designs, documents and reports are delivered by shared link or email.</li><li>Projects run in two-week sprints with a live demo at the end of each.</li><li>Milestone dates and completion dates are set in your SOW.</li></ul>
+<h2>Acceptance</h2><p>You have 5 business days to review each milestone, as set out in our <a class="link" href="#terms">Terms</a>.</p>
+<h2>Handover</h2><p>At the end of a project we provide source code, setup and deployment documentation, and a handover session.</p>
+<h2>Support</h2><p>Support plans include the response times agreed in your SOW. General questions: ${esc(BIZ.supportEmail)}.</p>
+<h2>Delays</h2><p>If a delivery date is at risk, we tell you in writing as soon as we know, with a new date and the reason.</p>`]};
+const doc=$('doc'),db=$('docbody');let lastY=0;
+function route(){const k=location.hash.slice(1);
+  if(DOCS[k]){if(doc.hidden)lastY=scrollY;const [t,f]=DOCS[k];
+    db.innerHTML=`<h1>${t}</h1><p class="meta">${G('legalName','legal name')} · Effective ${esc(BIZ.effective)}</p>${f()}<nav class="pol">${Object.entries(DOCS).map(([id,[n]])=>`<a href="#${id}">${n}</a>`).join('')}<a href="#contact">Contact</a></nav>`;
+    doc.hidden=false;doc.scrollTop=0;document.body.style.overflow='hidden';document.title=`${t} — Aetherix`;$('back').focus()}
+  else if(!doc.hidden){doc.hidden=true;document.body.style.overflow='';document.title='Aetherix — Boundless Engineering';if(k){const el=$(k);el&&el.scrollIntoView()}else scrollTo(0,lastY)}}
+addEventListener('hashchange',route);route();
+$('back').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);route()});
+addEventListener('popstate',route);
+
+/* ---------- meters + beam ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.3});
+['paths','sequence'].forEach(id=>io.observe($(id)));
+
+/* ---------- form ---------- */
+const form=$('form'),sent=$('sent');
+const chk=(id,ok)=>{$(id).closest('.f').classList.toggle('bad',!ok);return ok};
+form.addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+  const ok=[chk('nm',v('nm').length>1),chk('em',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))),chk('ms',v('ms').length>5)].every(Boolean);
+  $('okf').classList.toggle('bad',!$('ok').checked);
+  if(!ok||!$('ok').checked){(form.querySelector('.bad input,.bad textarea')||$('ok')).focus();return}
+  const data={name:v('nm'),email:v('em'),company:v('co'),services:[...form.querySelectorAll('#needs input:checked')].map(x=>x.value).join(', ')||'Not specified',engagement:v('tr')||'Not sure yet',budget:v('bu')||'Not sure yet',brief:v('ms')};
+  if(BIZ.formEndpoint){$('send').disabled=true;
+    try{const r=await fetch(BIZ.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+      if(!r.ok)throw 0;sent.textContent=`Request sent. We will reply to ${data.email} within one business day.`;form.reset()}
+    catch(_){sent.textContent=`Your request could not be sent. Please email ${BIZ.email} directly.`}
+    sent.classList.add('on');$('send').disabled=false;return}
+  const body=Object.entries(data).map(([k,x])=>`${k[0].toUpperCase()+k.slice(1)}: ${x}`).join('\n');
+  sent.textContent=`Your email app should open with your request filled in. If it does not, email ${BIZ.email} and paste your details.`;sent.classList.add('on');
+  try{location.href=`mailto:${BIZ.email}?subject=${encodeURIComponent('Quote request from '+data.name)}&body=${encodeURIComponent(body)}`}catch(_){}});
+
+/* ---------- nav + progress ---------- */
+const menu=$('menu'),links=$('links'),hd=$('hd'),prog=$('prog');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);hd.classList.add('solid')});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m>0?y/m*100:0)+'%';hd.classList.toggle('solid',y>40||links.classList.contains('open'))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
